@@ -23,7 +23,7 @@ export const TECHNOLOGY_DOMAINS: TechnologyDomain[] = [
     id: "mobile",
     ordinal: "01",
     shortLabel: "MOBILE",
-    badge: "iOS & Android Engineering",
+    badge: "Mobile Application Engineering",
     title: "Mobile Application Development",
     description: "Designing and engineering modern mobile applications for meaningful digital experiences.",
     technologies: ["React Native", "Expo", "TypeScript", "Kotlin", "Swift"],
@@ -36,7 +36,7 @@ export const TECHNOLOGY_DOMAINS: TechnologyDomain[] = [
     id: "web",
     ordinal: "02",
     shortLabel: "WEB",
-    badge: "Modern Web Systems",
+    badge: "Modern Web Application Engineering",
     title: "Web Application Development",
     description: "Creating modern web applications and interactive digital experiences.",
     technologies: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
@@ -49,7 +49,7 @@ export const TECHNOLOGY_DOMAINS: TechnologyDomain[] = [
     id: "backend",
     ordinal: "03",
     shortLabel: "BACKEND",
-    badge: "Distributed Cloud Architecture",
+    badge: "Backend & Cloud Systems",
     title: "Backend Engineering & Cloud Systems",
     description: "Engineering the systems, APIs, databases and infrastructure that power digital products.",
     technologies: ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "AWS"],
@@ -62,7 +62,7 @@ export const TECHNOLOGY_DOMAINS: TechnologyDomain[] = [
     id: "ai",
     ordinal: "04",
     shortLabel: "AI",
-    badge: "Applied Intelligence & Vision",
+    badge: "Applied AI & Intelligent Systems",
     title: "Applied Artificial Intelligence",
     description: "Integrating intelligent technologies, machine learning and computer vision into practical software solutions.",
     technologies: ["Python", "PyTorch", "OpenCV", "Hugging Face", "LLM integrations"],
@@ -75,7 +75,7 @@ export const TECHNOLOGY_DOMAINS: TechnologyDomain[] = [
     id: "innovation",
     ordinal: "05",
     shortLabel: "INNOVATION",
-    badge: "Proprietary Architecture & R&D",
+    badge: "Software Engineering & Innovation",
     title: "Software Engineering & Innovation",
     description: "Engineering software products through thoughtful architecture, system design and technological experimentation.",
     technologies: ["Python", "TypeScript", "C++", "Git", "Docker", "Automated testing"],
@@ -252,7 +252,7 @@ export default function TechnologySelector() {
                 <IconComponent className="h-3.5 w-3.5" />
               </span>
               <span
-                className="font-mono text-xs uppercase tracking-[0.2em] font-semibold"
+                className="font-mono text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-[0.2em] font-semibold"
                 style={{ color: active.accentColor }}
               >
                 DOMAIN {active.ordinal} {" // "} {active.badge}
