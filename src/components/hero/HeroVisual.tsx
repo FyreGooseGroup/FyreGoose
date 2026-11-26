@@ -1,7 +1,7 @@
 "use client";
 
-import RavenLamp from "@/components/lamp/RavenLamp";
+import TechnologySelector from "@/components/selector/TechnologySelector";
 
 export default function HeroVisual() {
-  return <RavenLamp />;
+  return <TechnologySelector />;
 }
