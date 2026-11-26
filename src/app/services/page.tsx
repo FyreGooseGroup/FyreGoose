@@ -58,7 +58,7 @@ export default function ServicesPage() {
                 <div
                   key={domain.id}
                   id={domain.id}
-                  className="p-8 sm:p-12 rounded-2xl border border-white/10 bg-[#12161a]/60 grid grid-cols-1 md:grid-cols-12 gap-8 items-start hover:border-white/25 transition-all"
+                  className="scroll-mt-28 p-8 sm:p-12 rounded-2xl border border-white/10 bg-[#12161a]/60 grid grid-cols-1 md:grid-cols-12 gap-8 items-start hover:border-white/25 transition-all"
                 >
                   {/* Left Column: Title, Metadata, Status */}
                   <div className="md:col-span-5 space-y-4">
