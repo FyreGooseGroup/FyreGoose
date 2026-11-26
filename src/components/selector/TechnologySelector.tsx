@@ -179,7 +179,7 @@ export default function TechnologySelector() {
               <button
                 key={domain.id}
                 onClick={() => setSelectedIndex(idx)}
-                className={`group relative text-left p-3 sm:p-3.5 rounded-xl border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                className={`group relative text-left p-3 sm:px-2.5 sm:py-3 xl:px-3.5 rounded-xl border transition-all duration-300 cursor-pointer flex flex-col justify-between ${
                   isSelected
                     ? "border-white/30 shadow-[0_4px_24px_rgba(0,0,0,0.5)] scale-[1.02]"
                     : "border-white/[0.08] hover:border-white/20 bg-[#121519]/70 hover:bg-[#15191f]/90"
@@ -208,7 +208,7 @@ export default function TechnologySelector() {
 
                 {/* Bottom: Domain Label */}
                 <span
-                  className={`font-mono text-[11px] sm:text-xs font-medium tracking-wide transition-colors ${
+                  className={`font-mono text-[11px] sm:text-[11px] xl:text-xs font-medium tracking-wide transition-colors ${
                     isSelected ? "text-white font-semibold" : "text-[#9da2a8] group-hover:text-white"
                   }`}
                 >
