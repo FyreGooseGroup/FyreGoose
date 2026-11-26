@@ -17,14 +17,15 @@ export default function Header() {
           <Link
             href="/"
             className="flex items-center transition-opacity hover:opacity-85"
+            aria-label="SECOND RAVEN Home"
           >
-            <div className="relative h-8 sm:h-9 w-auto">
+            <div className="relative h-14 sm:h-16 lg:h-[84px] w-auto flex items-center">
               <Image
                 src={BRAND_CONFIG.assets.logo}
                 alt="SECOND RAVEN"
-                width={160}
-                height={36}
-                className="h-8 sm:h-9 w-auto object-contain"
+                width={2752}
+                height={1536}
+                className="h-14 sm:h-16 lg:h-[84px] w-auto object-contain"
                 priority
               />
             </div>
