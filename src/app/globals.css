@@ -18,12 +18,19 @@
   --color-line-faint: #ffffff12;
   --color-line-hover: #ffffff33;
 
+  /* Brand Accent Tokens (#3AAFA9 Experiment) */
+  --color-brand-primary: #3aafa9;
+  --color-brand-primary-hover: #45bfb9;
+  --color-brand-primary-faint: rgba(58, 175, 169, 0.08);
+  --color-brand-primary-glow: rgba(58, 175, 169, 0.25);
+  --color-brand-primary-border: rgba(58, 175, 169, 0.35);
+
   /* Accents & Status */
-  --color-accent-mint: #5ef2d6;
+  --color-accent-mint: #3aafa9;
   --color-accent-cyan: #38bdf8;
   --color-accent-purple: #a790fb;
-  --color-accent-amber: #e8a273;
-  --color-status-active: #39ff88;
+  --color-accent-amber: #f59e0b;
+  --color-status-active: #3aafa9;
 
   /* Typography */
   --font-sans: var(--font-sans), Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -56,10 +63,10 @@ body {
   overflow-x: hidden;
 }
 
-/* Hamol-Exact Selection */
+/* Hamol-Exact Selection with #3AAFA9 Accent */
 ::selection {
-  background-color: #c6d2e0;
-  color: #131519;
+  background-color: #3aafa9;
+  color: #081615;
 }
 
 /* Headings Typography */
@@ -112,7 +119,7 @@ h1, h2, h3, h4 {
     gap: 3px;
   }
 
-  /* Primary Light CTA Button (Let's talk ↗) */
+  /* Primary Brand CTA Button (#3AAFA9 Accent) */
   .hamol-btn-primary {
     display: inline-flex;
     align-items: center;
@@ -120,18 +127,47 @@ h1, h2, h3, h4 {
     gap: 0.85rem;
     padding: 10px 22px;
     font-size: 0.875rem;
-    font-weight: 550;
+    font-weight: 600;
     line-height: 1;
     border-radius: 30px;
-    background-color: #f5f5f2;
-    color: #151719;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    background-color: #3aafa9;
+    color: #081615;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 18px rgba(58, 175, 169, 0.22);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .hamol-btn-primary:hover {
-    background-color: #dce6ee;
+    background-color: #45bfb9;
+    color: #050e0d;
     transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgba(220, 230, 238, 0.15);
+    box-shadow: 0 6px 24px rgba(58, 175, 169, 0.38);
+  }
+
+  /* WhatsApp Dedicated CTA Button */
+  .hamol-btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 10px 22px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 30px;
+    background-color: rgba(37, 211, 102, 0.12);
+    color: #25d366;
+    border: 1px solid rgba(37, 211, 102, 0.35);
+    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.12);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hamol-btn-whatsapp:hover {
+    background-color: #25d366;
+    color: #081615;
+    border-color: #25d366;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35);
   }
 
   /* Ghost Secondary Button */
@@ -154,8 +190,8 @@ h1, h2, h3, h4 {
   }
 
   .hamol-btn-ghost:hover {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(58, 175, 169, 0.08);
+    border-color: rgba(58, 175, 169, 0.35);
     color: #ffffff;
     transform: translateY(-2px);
   }
@@ -179,16 +215,16 @@ h1, h2, h3, h4 {
 
   .hamol-row:hover {
     padding-left: 16px;
-    background: linear-gradient(90deg, rgba(94, 242, 214, 0.03), transparent);
+    background: linear-gradient(90deg, rgba(58, 175, 169, 0.04), transparent);
   }
 
-  /* Status Active Indicator Dot */
+  /* Status Active Indicator Dot (#3AAFA9 Brand Accent) */
   .status-active-dot {
     width: 6px;
     height: 6px;
     border-radius: 9999px;
-    background-color: #39ff88;
-    box-shadow: 0 0 10px rgba(57, 255, 136, 0.5);
+    background-color: #3aafa9;
+    box-shadow: 0 0 10px rgba(58, 175, 169, 0.6);
     display: inline-block;
   }
 }

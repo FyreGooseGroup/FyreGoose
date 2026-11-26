@@ -14,14 +14,14 @@ export default function ContactForm() {
   if (submitted) {
     return (
       <div className="p-8 sm:p-12 rounded-2xl border border-white/10 bg-[#12161a]/60 text-center space-y-4">
-        <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#5ef2d6]/10 text-[#5ef2d6] border border-[#5ef2d6]/30">
-          <span className="text-xl">&check;</span>
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#3aafa9]/15 text-[#3aafa9] border border-[#3aafa9]/35">
+          <span className="text-xl">✓</span>
         </div>
         <h3 className="text-2xl font-normal text-[#f1f2ef]">
           Inquiry Transmitted
         </h3>
         <p className="text-sm text-[#9da2a8] max-w-md mx-auto leading-relaxed font-light">
-          Thank you for reaching out to Second Raven. A senior software architect will review your project requirements and respond within 48 business hours.
+          Thank you for reaching out to Second Raven. A senior software engineer will review your project requirements and respond within 48 business hours.
         </p>
         <button
           onClick={() => setSubmitted(false)}
@@ -39,7 +39,7 @@ export default function ContactForm() {
       onSubmit={handleSubmit}
     >
       <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
-        <span className="hamol-eyebrow text-[#5ef2d6]">
+        <span className="hamol-eyebrow text-[#3aafa9]">
           INQUIRY SPECIFICATION
         </span>
         <span className="hamol-eyebrow">ALL DOMAINS</span>
@@ -55,7 +55,7 @@ export default function ContactForm() {
             type="text"
             required
             placeholder="Ada Lovelace"
-            className="w-full rounded-xl bg-white/[0.03] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] placeholder-[#64748b] focus:outline-none focus:border-[#5ef2d6] transition-colors"
+            className="w-full rounded-xl bg-white/[0.03] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] placeholder-[#64748b] focus:outline-none focus:border-[#3aafa9] transition-colors"
           />
         </div>
 
@@ -67,7 +67,7 @@ export default function ContactForm() {
             type="email"
             required
             placeholder="ada@company.com"
-            className="w-full rounded-xl bg-white/[0.03] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] placeholder-[#64748b] focus:outline-none focus:border-[#5ef2d6] transition-colors"
+            className="w-full rounded-xl bg-white/[0.03] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] placeholder-[#64748b] focus:outline-none focus:border-[#3aafa9] transition-colors"
           />
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function ContactForm() {
           <input
             type="text"
             placeholder="Company or project name"
-            className="w-full rounded-xl bg-white/[0.03] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] placeholder-[#64748b] focus:outline-none focus:border-[#5ef2d6] transition-colors"
+            className="w-full rounded-xl bg-white/[0.03] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] placeholder-[#64748b] focus:outline-none focus:border-[#3aafa9] transition-colors"
           />
         </div>
 
@@ -90,14 +90,14 @@ export default function ContactForm() {
             Primary Technology Domain *
           </label>
           <select
-            className="w-full rounded-xl bg-[#0c1017] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] focus:outline-none focus:border-[#5ef2d6] transition-colors"
+            className="w-full rounded-xl bg-[#0c1017] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] focus:outline-none focus:border-[#3aafa9] transition-colors"
             defaultValue="mobile"
           >
             <option value="mobile">01. Mobile Application Development</option>
             <option value="web">02. Web Application Development</option>
             <option value="backend">03. Backend Engineering &amp; Cloud Systems</option>
-            <option value="ai">04. Artificial Intelligence &amp; ML Integration</option>
-            <option value="innovation">05. Proprietary Products &amp; Custom Software</option>
+            <option value="ai">04. Applied Artificial Intelligence &amp; Intelligent Systems</option>
+            <option value="innovation">05. Software Engineering &amp; Innovation</option>
             <option value="ecosystem">Multi-Domain Ecosystem (Full-Stack)</option>
           </select>
         </div>
@@ -112,7 +112,7 @@ export default function ContactForm() {
           rows={5}
           required
           placeholder="Describe what you want to build, existing systems, target platforms, timeline, and key technical considerations..."
-          className="w-full rounded-xl bg-white/[0.03] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] placeholder-[#64748b] focus:outline-none focus:border-[#5ef2d6] transition-colors resize-none font-light"
+          className="w-full rounded-xl bg-white/[0.03] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] placeholder-[#64748b] focus:outline-none focus:border-[#3aafa9] transition-colors resize-none font-light"
         />
       </div>
 

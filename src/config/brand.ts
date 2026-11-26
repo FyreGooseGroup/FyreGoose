@@ -8,29 +8,38 @@ export const BRAND_CONFIG = {
   year: 2026,
   tagline: "Software Engineering & Technology",
   positioning:
-    "Second Raven is an independent software engineering company. We architect, design, and build modern digital systems across mobile applications, web platforms, scalable backend infrastructure, and intelligent software integrations.",
+    "Second Raven is an independent software development studio. We architect, design, and build modern digital systems across mobile applications, web platforms, scalable backend infrastructure, and intelligent software integrations.",
   description:
-    "Second Raven is an independent software engineering company. Modern mobile application engineering, web platforms, backend systems, applied AI, and proprietary software products.",
+    "Second Raven is an independent software engineering studio. Modern mobile application engineering, web platforms, backend systems, applied AI, and proprietary software products.",
+
+  // Contact Channels (Official Direct Communications)
+  contact: {
+    email: "contact.secondravel@gmail.com",
+    whatsappUrl: "https://wa.me/94713078434",
+    // Important: Phone number is not displayed as text anywhere on the website per brand guidelines
+  },
 
   // Official Logo Assets
   assets: {
     // LOGO 1: Official Website Logo (Header top-left, 2D transparent PNG)
     logo: "/1795681logo witjh048823.png",
-    // LOGO 2: Central 3D Logo Artifact (Isolated bird silhouette for 3D extrusion)
+    // LOGO 2: Central 3D Logo Artifact (Isolated bird silhouette)
     artifact: "/17955206logo olny04914.png",
   },
 
-  // Hamol Studio-Inspired Visual System Tokens
+  // Visual System & Provisional Brand Accent Tokens
   theme: {
     colors: {
+      brand: "#3AAFA9",           // Provisional primary brand accent
+      brandHover: "#45BFB9",
+      brandGlow: "rgba(58, 175, 169, 0.25)",
+      brandSurface: "rgba(58, 175, 169, 0.08)",
       void: "#07090E",            // Primary deep space void
       horizon: "#0B0F17",         // Secondary space horizon / subtle surface
       surface: "rgba(255, 255, 255, 0.035)", // Frosted glass pills & cards
       surfaceHover: "rgba(255, 255, 255, 0.065)",
       border: "rgba(255, 255, 255, 0.09)", // Hairline borders
       borderHover: "rgba(255, 255, 255, 0.22)",
-      accentCyan: "#5EF2D6",      // Restrained aurora beam & active node indicator
-      accentBlue: "#38BDF8",      // Specular light & interactive links
       textPrimary: "#F8FAFC",     // Stark off-white for headers & active states
       textSecondary: "#94A3B8",   // Crisp slate for body descriptions
       textMuted: "#64748B",       // Monospace tags, ordinals, metadata
@@ -46,14 +55,14 @@ export const BRAND_CONFIG = {
     { label: "Contact", href: "/contact" },
   ],
 
-  // The Five Interconnected Technology Domains (The Raven Nexus)
+  // The Five Interconnected Technology Domains
   domains: [
     {
       id: "mobile",
       ordinal: "01",
       title: "Mobile Application Development",
       shortTitle: "Mobile Applications",
-      badge: "iOS & Android Engineering",
+      badge: "Mobile Application Engineering",
       tagline: "Native Capabilities, Responsive Touch & Fluid UI",
       description:
         "Architecting high-performance mobile applications across Android and iOS platforms. Native device capabilities, fluid gestures, robust offline synchronization, and complete App Store deployment.",
@@ -81,7 +90,7 @@ export const BRAND_CONFIG = {
       ordinal: "02",
       title: "Web Application Development",
       shortTitle: "Web Applications",
-      badge: "Modern Web Systems",
+      badge: "Modern Web Application Engineering",
       tagline: "Frontend Engineering, Next.js & Full-Stack Systems",
       description:
         "Building resilient, responsive web applications and browser-based digital experiences with modern web standards, component modularity, and cloud-scale performance.",
@@ -109,7 +118,7 @@ export const BRAND_CONFIG = {
       ordinal: "03",
       title: "Backend Engineering & Cloud Systems",
       shortTitle: "Backend & Cloud",
-      badge: "Core Infrastructure",
+      badge: "Backend & Cloud Systems",
       tagline: "Scalable APIs, Database Design & Cloud Infrastructure",
       description:
         "Engineering high-concurrency backend services, robust database architectures, secure authentication pipelines, and containerized cloud systems that power modern applications.",
@@ -136,10 +145,10 @@ export const BRAND_CONFIG = {
     {
       id: "ai",
       ordinal: "04",
-      title: "Artificial Intelligence & Intelligent Systems",
+      title: "Applied Artificial Intelligence & Intelligent Systems",
       shortTitle: "Applied AI & Systems",
-      badge: "Applied Intelligence",
-      tagline: "Computer Vision, ML Integration & Smart Automation",
+      badge: "Applied AI & Intelligent Systems",
+      tagline: "Computer Vision, ML Integration & Practical Intelligence",
       description:
         "Integrating practical machine intelligence into real-world software—on-device and cloud inference, computer vision models, natural language processing, and intelligent workflow automation.",
       focus: [
@@ -164,12 +173,12 @@ export const BRAND_CONFIG = {
     {
       id: "innovation",
       ordinal: "05",
-      title: "Software Engineering, Proprietary Products & Innovation",
-      shortTitle: "Proprietary Products & R&D",
-      badge: "In-House Innovation",
-      tagline: "In-House Products, Systems Design & Technical R&D",
+      title: "Software Engineering & Innovation",
+      shortTitle: "Software Engineering & R&D",
+      badge: "Software Engineering & Innovation",
+      tagline: "Proprietary Architecture, Systems Design & Technical R&D",
       description:
-        "Conceiving, developing, and commercializing our own proprietary software products and developer utilities, uniting diverse technologies into unified, scalable platforms.",
+        "Conceiving, developing, and commercializing proprietary software products and developer utilities, uniting diverse technologies into unified, scalable platforms.",
       focus: [
         "Proprietary software development and in-house digital products",
         "System architecture and clean software design practices",

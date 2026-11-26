@@ -72,7 +72,7 @@ export default function Home() {
           <div className="hamol-container">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-5 space-y-3">
-                <p className="hamol-eyebrow text-[#5ef2d6]">SYSTEM INTEGRITY</p>
+                <p className="hamol-eyebrow text-[#3aafa9]">SYSTEM INTEGRITY</p>
                 <h2 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef]">
                   Architected from first principles. Connected everywhere.
                 </h2>
@@ -104,7 +104,7 @@ export default function Home() {
                 className="group inline-flex items-center gap-2 text-xs font-mono text-[#9da2a8] hover:text-[#f1f2ef] transition-colors"
               >
                 <span>VIEW ALL DEMONSTRATIONS</span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#5ef2d6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#3aafa9] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
             </div>
 
@@ -112,7 +112,7 @@ export default function Home() {
               {/* Card 1 */}
               <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#5ef2d6]">01 // MOBILE &amp; ARCHITECTURE</span>
+                  <span className="font-mono text-xs text-[#f59e0b]">01 // MOBILE &amp; ARCHITECTURE</span>
                   <span className="status-active-dot" />
                 </div>
                 <h3 className="text-2xl font-normal text-[#f1f2ef]">
@@ -133,7 +133,7 @@ export default function Home() {
               {/* Card 2 */}
               <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#38bdf8]">02 // BACKEND &amp; CLOUD</span>
+                  <span className="font-mono text-xs text-[#a78bfa]">03 // BACKEND &amp; CLOUD</span>
                   <span className="status-active-dot" />
                 </div>
                 <h3 className="text-2xl font-normal text-[#f1f2ef]">

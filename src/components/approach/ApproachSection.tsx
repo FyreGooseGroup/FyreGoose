@@ -42,7 +42,7 @@ export default function ApproachSection() {
             className="group inline-flex items-center gap-2 text-xs font-mono text-[#9da2a8] hover:text-[#f1f2ef] transition-colors"
           >
             <span>LEARN ABOUT OUR PHILOSOPHY</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#5ef2d6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#3aafa9] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </Link>
         </div>
 
@@ -54,7 +54,7 @@ export default function ApproachSection() {
               className="p-8 sm:p-12 space-y-6 group hover:bg-white/[0.02] transition-colors"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-[#5ef2d6]">
+                <span className="font-mono text-xs text-[#3aafa9]">
                   STEP {item.step}
                 </span>
                 <span className="text-xs font-mono text-[#60666d]">PHASE</span>
@@ -64,9 +64,9 @@ export default function ApproachSection() {
               <div className="h-20 w-full flex items-center justify-center py-2 opacity-50 group-hover:opacity-90 transition-opacity">
                 {item.step === "01" && (
                   <svg className="h-16 w-16" viewBox="0 0 64 64" fill="none">
-                    <circle cx="32" cy="32" r="28" stroke="#5ef2d6" strokeWidth="1" strokeDasharray="3 3" />
+                    <circle cx="32" cy="32" r="28" stroke="#3aafa9" strokeWidth="1" strokeDasharray="3 3" />
                     <circle cx="32" cy="32" r="16" stroke="#e7ecf5" strokeWidth="1" />
-                    <circle cx="32" cy="32" r="4" fill="#5ef2d6" />
+                    <circle cx="32" cy="32" r="4" fill="#3aafa9" />
                   </svg>
                 )}
                 {item.step === "02" && (
@@ -79,9 +79,9 @@ export default function ApproachSection() {
                 )}
                 {item.step === "03" && (
                   <svg className="h-16 w-16" viewBox="0 0 64 64" fill="none">
-                    <polygon points="32,8 56,52 8,52" stroke="#e8a273" strokeWidth="1" />
-                    <circle cx="32" cy="36" r="10" stroke="#5ef2d6" strokeWidth="1" strokeDasharray="2 2" />
-                    <circle cx="32" cy="36" r="3" fill="#e8a273" />
+                    <polygon points="32,8 56,52 8,52" stroke="#34d399" strokeWidth="1" />
+                    <circle cx="32" cy="36" r="10" stroke="#3aafa9" strokeWidth="1" strokeDasharray="2 2" />
+                    <circle cx="32" cy="36" r="3" fill="#34d399" />
                   </svg>
                 )}
               </div>

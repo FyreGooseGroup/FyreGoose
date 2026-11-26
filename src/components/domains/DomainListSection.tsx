@@ -17,11 +17,11 @@ const DOMAIN_ICONS = [
 ];
 
 const DOMAIN_ACCENTS = [
-  "#5ef2d6", // Mobile
-  "#38bdf8", // Web
-  "#a790fb", // Backend
-  "#45dba6", // AI
-  "#e8a273", // Innovation
+  "#f59e0b", // 01 Mobile (Amber)
+  "#38bdf8", // 02 Web (Blue)
+  "#a78bfa", // 03 Backend (Violet)
+  "#22d3ee", // 04 AI (Cyan)
+  "#34d399", // 05 Innovation (Green)
 ];
 
 export default function DomainListSection() {
@@ -75,7 +75,7 @@ export default function DomainListSection() {
         <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
           {BRAND_CONFIG.domains.map((domain, idx) => {
             const Icon = DOMAIN_ICONS[idx] || Smartphone;
-            const accent = DOMAIN_ACCENTS[idx] || "#5ef2d6";
+            const accent = DOMAIN_ACCENTS[idx] || "#3aafa9";
 
             return (
               <div
@@ -149,7 +149,10 @@ export default function DomainListSection() {
               <div className="space-y-6">
                 {/* Drawer Header */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="hamol-eyebrow text-[#5ef2d6]">
+                  <span
+                    className="hamol-eyebrow"
+                    style={{ color: DOMAIN_ACCENTS[selectedDomain] }}
+                  >
                     DOMAIN {activeDomainData.ordinal} {" // "} {activeDomainData.badge}
                   </span>
                   <button
@@ -196,7 +199,7 @@ export default function DomainListSection() {
                   <ul className="space-y-2.5 text-xs sm:text-sm text-[#9da2a8]">
                     {activeDomainData.focus.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <span className="text-[#5ef2d6] mt-1">&bull;</span>
+                        <span style={{ color: DOMAIN_ACCENTS[selectedDomain] }} className="mt-1">&bull;</span>
                         <span>{item}</span>
                       </li>
                     ))}

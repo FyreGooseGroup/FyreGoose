@@ -7,7 +7,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 export const metadata = {
   title: `About — ${BRAND_CONFIG.name}`,
   description:
-    "Second Raven is an independent software engineering company dedicated to first-principles software craft across mobile, web, backend, and intelligent systems.",
+    "Second Raven is an independent software engineering and technology studio dedicated to first-principles software craft across mobile, web, backend, and intelligent systems.",
 };
 
 export default function AboutPage() {
@@ -19,32 +19,37 @@ export default function AboutPage() {
         {/* About Hero */}
         <section className="py-20 sm:py-28 border-b border-white/[0.08]">
           <div className="hamol-container max-w-4xl space-y-6">
-            <p className="hamol-eyebrow text-[#5ef2d6]">
-              COMPANY IDENTITY &bull; 03
+            <p className="hamol-eyebrow text-[#3aafa9]">
+              STUDIO IDENTITY &bull; 03
             </p>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#f1f2ef] leading-[1.06]">
-              First-principles software craft.
+              A new chapter in software craft.
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              Second Raven is an independent software engineering and technology company built from the ground up to architect, design, and build modern digital systems.
+              Second Raven is an independent technology and software development studio. Built on first principles, we architect, design, and build modern digital systems across mobile platforms, web applications, distributed backend infrastructure, and applied machine intelligence.
             </p>
           </div>
         </section>
 
-        {/* Philosophy & Approach */}
+        {/* Origin & Philosophy */}
         <section className="py-24 border-b border-white/[0.08] bg-[#0c0e10]">
           <div className="hamol-container">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
-              <div className="md:col-span-5 space-y-4">
-                <p className="hamol-eyebrow text-[#5ef2d6]">OUR ETHOS</p>
-                <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
-                  Software engineered to endure.
-                </h2>
-                <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
-                  Too much modern software is compromised by brittle shortcuts, superficial templates, and excessive dependencies. At Second Raven, we engineer software from first principles: deterministic architectures, native performance, robust data integrity, and respectful user interactions.
-                </p>
+              <div className="md:col-span-5 space-y-6">
+                <div className="space-y-4">
+                  <p className="hamol-eyebrow text-[#3aafa9]">THE ORIGIN</p>
+                  <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
+                    A second attempt. A renewed perspective.
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
+                    The name Second Raven carries personal significance. An earlier technology venture founded as Raven in 2017 did not unfold as anticipated. Rather than abandoning the vision, Second Raven represents a second attempt—a deliberate new chapter shaped by experience, humility, and a deeper commitment to uncompromising engineering craft.
+                  </p>
+                  <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
+                    Our long-term trajectory is to evolve into an enduring technology business spanning mobile engineering, modern web platforms, distributed cloud architecture, applied artificial intelligence, and proprietary in-house software products.
+                  </p>
+                </div>
               </div>
 
               <div className="md:col-span-7 space-y-6">
@@ -53,7 +58,7 @@ export default function AboutPage() {
                     01. Architectural Discipline
                   </h3>
                   <p className="text-sm text-[#9da2a8] leading-relaxed font-light">
-                    Whether we are engineering a mobile application, a distributed web system, or a high-concurrency backend API, we maintain strict separation of concerns, decoupled modularity, and predictable data flow.
+                    Whether we are engineering a native mobile application, a high-throughput backend API, or a responsive web interface, we uphold strict separation of concerns, deterministic state flow, and clean code architecture.
                   </p>
                 </div>
 
@@ -62,16 +67,16 @@ export default function AboutPage() {
                     02. Interconnected Systems Thinking
                   </h3>
                   <p className="text-sm text-[#9da2a8] leading-relaxed font-light">
-                    Digital products do not exist in isolation. We understand how mobile client touchpoints connect with web platforms, cloud databases, and machine learning models to create seamless, unified software ecosystems.
+                    Digital products do not operate in a vacuum. We understand how mobile client touchpoints connect seamlessly with web frontends, scalable databases, and machine learning models to form resilient, unified software systems.
                   </p>
                 </div>
 
                 <div className="p-8 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-3">
                   <h3 className="text-xl font-normal text-[#f1f2ef]">
-                    03. Long-Term Ambition
+                    03. Purposeful Technological Exploration
                   </h3>
                   <p className="text-sm text-[#9da2a8] leading-relaxed font-light">
-                    Second Raven operates on a dual-engine model: providing high-value engineering solutions to clients while researching, building, and commercializing our own proprietary software products under our future holding ambition, FYREGOOSE GROUP.
+                    We maintain an engineering lab where we research new platform capabilities, prototype experimental algorithms, and build internal utilities. We believe practical innovation emerges from rigorous experimentation, not marketing slogans.
                   </p>
                 </div>
               </div>

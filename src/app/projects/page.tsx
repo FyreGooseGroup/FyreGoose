@@ -15,7 +15,8 @@ const PROTOTYPES = [
     id: "mobile-sync",
     ordinal: "01",
     title: "Offline-First State Synchronization Engine",
-    domain: "Mobile Application Development",
+    domain: "Mobile Application Engineering",
+    accent: "#f59e0b",
     description:
       "A resilient local-first mobile architecture demonstrating deterministic conflict resolution, background queue synchronization, and zero-latency local optimistic updates.",
     tech: ["React Native", "TypeScript", "SQLite", "CRDT"],
@@ -26,6 +27,7 @@ const PROTOTYPES = [
     ordinal: "02",
     title: "High-Throughput Asynchronous Event Pipeline",
     domain: "Backend & Cloud Systems",
+    accent: "#a78bfa",
     description:
       "Distributed event-driven backend service processing real-time telemetry streams with Redis pub/sub, FastAPI async coroutines, and partitioned PostgreSQL persistence.",
     tech: ["Python", "FastAPI", "Redis", "PostgreSQL", "Docker"],
@@ -35,7 +37,8 @@ const PROTOTYPES = [
     id: "ai-vision",
     ordinal: "03",
     title: "On-Device Neural Document & Vision Analysis Pipeline",
-    domain: "Artificial Intelligence & ML",
+    domain: "Applied AI & Intelligent Systems",
+    accent: "#22d3ee",
     description:
       "Real-time edge computer vision model for document perspective rectification, localized OCR extraction, and semantic text structuring running with low latency.",
     tech: ["PyTorch", "OpenCV", "Python", "Mobile Edge ML"],
@@ -45,7 +48,8 @@ const PROTOTYPES = [
     id: "web-reactive",
     ordinal: "04",
     title: "Reactive Modular Web Experience Harness",
-    domain: "Web Application Development",
+    domain: "Modern Web Application Engineering",
+    accent: "#38bdf8",
     description:
       "Next.js App Router performance benchmark demonstrating sub-50ms TTFB, responsive layout composition, dynamic component streaming, and headless state coordination.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
@@ -62,7 +66,7 @@ export default function ProjectsPage() {
         {/* Header Hero */}
         <section className="py-20 sm:py-28 border-b border-white/[0.08]">
           <div className="hamol-container max-w-4xl space-y-6">
-            <p className="hamol-eyebrow text-[#5ef2d6]">
+            <p className="hamol-eyebrow text-[#3aafa9]">
               PORTFOLIO &bull; 02
             </p>
 
@@ -80,7 +84,7 @@ export default function ProjectsPage() {
         <section className="py-24 bg-[#0c0e10]">
           <div className="hamol-container space-y-12">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
-              <span className="hamol-eyebrow text-[#5ef2d6]">
+              <span className="hamol-eyebrow text-[#3aafa9]">
                 ACTIVE REPOSITORIES &bull; LAB EXPERIMENTS
               </span>
               <span className="hamol-eyebrow">04 BENCHMARKS</span>
@@ -94,7 +98,7 @@ export default function ProjectsPage() {
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-[#5ef2d6]">
+                      <span className="font-mono text-xs" style={{ color: item.accent }}>
                         {item.ordinal} {" // "} {item.domain}
                       </span>
                       <span className="status-active-dot" />
@@ -122,7 +126,7 @@ export default function ProjectsPage() {
 
                   <div className="pt-6 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#858b91]">
                     <span>{item.status}</span>
-                    <span className="text-[#5ef2d6]">&nearr;</span>
+                    <span style={{ color: item.accent }}>↗</span>
                   </div>
                 </div>
               ))}
@@ -130,7 +134,7 @@ export default function ProjectsPage() {
 
             {/* Note on Commercial Collaboration */}
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-10 text-center max-w-2xl mx-auto space-y-4 mt-16">
-              <p className="hamol-eyebrow text-[#5ef2d6]">
+              <p className="hamol-eyebrow text-[#3aafa9]">
                 COMMERCIAL INQUIRIES
               </p>
               <h3 className="text-2xl font-normal text-[#f1f2ef]">

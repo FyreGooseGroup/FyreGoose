@@ -39,10 +39,10 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-5 py-2 text-[13px] font-medium rounded-[30px] transition-colors duration-200 ${
+                  className={`px-5 py-2 text-[13px] font-medium rounded-[30px] transition-all duration-200 ${
                     isActive
-                      ? "text-[#ffffff] bg-white/[0.08]"
-                      : "text-[#a9adb1] hover:text-[#ffffff]"
+                      ? "text-[#ffffff] bg-[#3aafa9]/15 border border-[#3aafa9]/35 shadow-[0_0_12px_rgba(58,175,169,0.16)]"
+                      : "text-[#a9adb1] hover:text-[#ffffff] border border-transparent"
                   }`}
                 >
                   {item.label}
@@ -75,7 +75,7 @@ export default function Header() {
                 href={item.href}
                 className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-full whitespace-nowrap transition-colors ${
                   isActive
-                    ? "text-[#ffffff] bg-white/20 font-semibold"
+                    ? "text-[#ffffff] bg-[#3aafa9]/20 border border-[#3aafa9]/40 font-semibold"
                     : "text-[#9da2a8] hover:text-[#ffffff]"
                 }`}
               >
