@@ -31,18 +31,22 @@ export default function ContactForm() {
   const validateClient = (): boolean => {
     const errors: Record<string, string> = {};
 
-    if (!formData.name.trim() || formData.name.trim().length < 2) {
+    const name = formData.name ? formData.name.trim() : "";
+    const email = formData.email ? formData.email.trim() : "";
+    const message = formData.message ? formData.message.trim() : "";
+
+    if (!name || name.length < 2) {
       errors.name = "Please provide your full name (minimum 2 characters).";
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim()) {
+    if (!email) {
       errors.email = "Please provide your work email address.";
-    } else if (!emailRegex.test(formData.email.trim())) {
+    } else if (!emailRegex.test(email)) {
       errors.email = "Please enter a valid work email format.";
     }
 
-    if (!formData.message.trim() || formData.message.trim().length < 10) {
+    if (!message || message.length < 10) {
       errors.message = "Please describe your project scope (minimum 10 characters).";
     }
 
@@ -51,7 +55,12 @@ export default function ContactForm() {
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    // Explicitly prevent default form submission and page refresh
     e.preventDefault();
+
+    if (status === "submitting") {
+      return;
+    }
 
     if (!validateClient()) {
       return;
@@ -118,19 +127,19 @@ export default function ContactForm() {
         <h3 className="text-2xl font-normal text-[#f1f2ef]">
           Inquiry Transmitted
         </h3>
-        <p className="text-sm text-[#9da2a8] max-w-md mx-auto leading-relaxed font-light">
-          Your project inquiry has been securely dispatched to{" "}
-          <strong className="text-[#f1f2ef] font-mono font-medium">
-            {BRAND_CONFIG.contact.email}
-          </strong>
-          . An active software engineer will review your technical specifications and respond directly.
+        <p className="text-base text-[#f1f2ef] max-w-md mx-auto leading-relaxed font-light">
+          Your inquiry has been successfully transmitted. Thank you for contacting SECOND RAVEN.
+        </p>
+        <p className="text-xs text-[#858b91] font-mono">
+          DISPATCH CONFIRMED &bull; {BRAND_CONFIG.contact.email}
         </p>
         <div className="pt-2">
           <button
+            type="button"
             onClick={handleReset}
             className="hamol-btn-ghost text-xs mt-4 cursor-pointer"
           >
-            Send another transmission
+            Send another inquiry
           </button>
         </div>
       </div>
@@ -139,6 +148,8 @@ export default function ContactForm() {
 
   return (
     <form
+      action="#"
+      method="POST"
       className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6"
       onSubmit={handleSubmit}
       noValidate
@@ -185,10 +196,11 @@ export default function ContactForm() {
             htmlFor="inquiry-name"
             className="text-xs font-mono text-[#9da2a8] uppercase tracking-wider block"
           >
-            Your Name *
+            Name *
           </label>
           <input
             id="inquiry-name"
+            name="name"
             type="text"
             required
             disabled={status === "submitting"}
@@ -222,6 +234,7 @@ export default function ContactForm() {
           </label>
           <input
             id="inquiry-email"
+            name="email"
             type="email"
             required
             disabled={status === "submitting"}
@@ -258,6 +271,7 @@ export default function ContactForm() {
           </label>
           <input
             id="inquiry-org"
+            name="organization"
             type="text"
             disabled={status === "submitting"}
             placeholder="Company or project name"
@@ -278,6 +292,7 @@ export default function ContactForm() {
           </label>
           <select
             id="inquiry-domain"
+            name="domain"
             disabled={status === "submitting"}
             className="w-full rounded-xl bg-[#0c1017] border border-white/[0.08] px-4 py-3 text-sm text-[#f1f2ef] focus:outline-none focus:border-[#3aafa9] transition-colors"
             value={formData.domain}
@@ -285,11 +300,11 @@ export default function ContactForm() {
               setFormData({ ...formData, domain: e.target.value })
             }
           >
-            <option value="mobile">01. Mobile Application Development</option>
-            <option value="web">02. Web Application Development</option>
-            <option value="backend">03. Backend Engineering &amp; Cloud Systems</option>
-            <option value="ai">04. Applied Artificial Intelligence &amp; Intelligent Systems</option>
-            <option value="innovation">05. Software Engineering &amp; Innovation</option>
+            <option value="mobile">01 // Mobile Application Engineering</option>
+            <option value="web">02 // Modern Web Application Engineering</option>
+            <option value="backend">03 // Backend &amp; Cloud Systems</option>
+            <option value="ai">04 // Applied AI &amp; Intelligent Systems</option>
+            <option value="innovation">05 // Software Engineering &amp; Innovation</option>
             <option value="ecosystem">Multi-Domain Ecosystem (Full-Stack)</option>
           </select>
         </div>
@@ -301,10 +316,11 @@ export default function ContactForm() {
           htmlFor="inquiry-message"
           className="text-xs font-mono text-[#9da2a8] uppercase tracking-wider block"
         >
-          Project Goals &amp; Technical Scope *
+          Inquiry Details *
         </label>
         <textarea
           id="inquiry-message"
+          name="message"
           rows={5}
           required
           disabled={status === "submitting"}
@@ -344,6 +360,7 @@ export default function ContactForm() {
         <label htmlFor="website_security_token">Security Token (Leave Empty)</label>
         <input
           id="website_security_token"
+          name="security_check"
           type="text"
           tabIndex={-1}
           autoComplete="off"
@@ -359,6 +376,11 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
+          onClick={(e) => {
+            if (status === "submitting") {
+              e.preventDefault();
+            }
+          }}
           className="hamol-btn-primary w-full text-xs sm:text-sm py-3.5 tracking-wide cursor-pointer justify-center disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {status === "submitting" ? (

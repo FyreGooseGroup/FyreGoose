@@ -124,7 +124,7 @@ export function buildInquiryHtml(data: {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>New Project Inquiry — Second Raven</title>
+  <title>New Project Inquiry — SECOND RAVEN</title>
 </head>
 <body style="margin:0;padding:24px;background-color:#0b0d10;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f1f2ef;">
   <div style="max-width:600px;margin:0 auto;background-color:#12161a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">
@@ -133,14 +133,14 @@ export function buildInquiryHtml(data: {
         SECOND RAVEN &bull; TRANSMISSION DISPATCH
       </p>
       <h1 style="margin:0;font-size:22px;font-weight:400;color:#f1f2ef;letter-spacing:-0.02em;">
-        New Project Inquiry Received
+        New Project Inquiry — SECOND RAVEN
       </h1>
     </div>
 
     <div style="padding:32px;">
       <table style="width:100%;border-collapse:collapse;margin-bottom:28px;">
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;width:140px;text-transform:uppercase;">Client / Sender</td>
+          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;width:140px;text-transform:uppercase;">Visitor Name</td>
           <td style="padding:8px 0;font-size:14px;color:#f1f2ef;font-weight:500;">${safeName}</td>
         </tr>
         <tr>
@@ -150,22 +150,22 @@ export function buildInquiryHtml(data: {
           </td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Organization</td>
+          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Organization / Venture</td>
           <td style="padding:8px 0;font-size:14px;color:#f1f2ef;">${safeOrg}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Discipline</td>
+          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Technology Domain</td>
           <td style="padding:8px 0;font-size:13px;font-family:monospace;color:#f59e0b;">${safeDomain}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Timestamp</td>
+          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Date &amp; Time (UTC)</td>
           <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#9da2a8;">${safeTime}</td>
         </tr>
       </table>
 
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;">
         <p style="margin:0 0 12px 0;font-size:11px;font-family:monospace;letter-spacing:0.18em;color:#858b91;text-transform:uppercase;">
-          PROJECT SPECIFICATION &amp; TECHNICAL SCOPE
+          COMPLETE INQUIRY DETAILS &amp; TECHNICAL SCOPE
         </p>
         <div style="background-color:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;font-size:14px;line-height:1.6;color:#d1d5db;">
           ${safeMessage}
@@ -192,19 +192,20 @@ export function buildInquiryText(data: {
   timestamp: string;
 }): string {
   return `
-SECOND RAVEN — NEW PROJECT INQUIRY
+NEW PROJECT INQUIRY — SECOND RAVEN
 
-Sender: ${data.name}
-Email: ${data.email}
-Organization: ${data.organization}
-Primary Domain: ${data.domain}
-Timestamp: ${data.timestamp}
+Visitor Name: ${data.name}
+Work Email: ${data.email}
+Organization / Venture: ${data.organization}
+Primary Technology Domain: ${data.domain}
+Submission Date & Time (UTC): ${data.timestamp}
 
---- PROJECT SPECIFICATION & TECHNICAL SCOPE ---
+--- COMPLETE INQUIRY DETAILS ---
 
 ${data.message}
 
 ---
-Delivered via Second Raven Contact Portal. Reply directly to ${data.email}.
+Delivered via SECOND RAVEN Contact Portal to contact.secondraven@gmail.com.
+Reply-To: ${data.email}
   `.trim();
 }

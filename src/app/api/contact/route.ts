@@ -45,18 +45,18 @@ export async function POST(request: Request) {
     const timestamp = new Date().toUTCString();
 
     const apiKey = process.env.RESEND_API_KEY;
-    const recipient = process.env.CONTACT_EMAIL || "contact.secondravel@gmail.com";
+    const recipient = process.env.CONTACT_EMAIL || "contact.secondraven@gmail.com";
     const fromEmail = process.env.FROM_EMAIL || "Second Raven <onboarding@resend.dev>";
 
     if (!apiKey) {
       console.warn(
-        "[Second Raven /api/contact] Warning: RESEND_API_KEY environment variable is not configured."
+        "[Second Raven /api/contact] RESEND_API_KEY environment variable is not configured."
       );
       return NextResponse.json(
         {
           success: false,
           error:
-            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.secondravel@gmail.com or via WhatsApp.",
+            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.secondraven@gmail.com or via WhatsApp.",
           unconfigured: true,
         },
         { status: 503 }
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
         from: fromEmail,
         to: [recipient],
         reply_to: sanitized.email,
-        subject: `Project Inquiry: [${sanitized.domain}] — ${sanitized.name}`,
+        subject: "New Project Inquiry — SECOND RAVEN",
         html: htmlContent,
         text: textContent,
       }),
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
         {
           success: false,
           error:
-            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.secondravel@gmail.com or via WhatsApp.",
+            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.secondraven@gmail.com or via WhatsApp.",
         },
         { status: 502 }
       );
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "Inquiry successfully transmitted.",
+      message: "Your inquiry has been successfully transmitted. Thank you for contacting SECOND RAVEN.",
       id: resendData.id,
     });
   } catch (err: unknown) {

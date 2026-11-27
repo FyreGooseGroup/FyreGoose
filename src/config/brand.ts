@@ -71,15 +71,14 @@ export const BRAND_CONFIG = {
         "Architecting high-performance mobile applications across Android and iOS platforms. Native device capabilities, fluid gestures, robust offline synchronization, and complete App Store deployment.",
       focus: [
         "Android and iOS application development",
-        "Cross-platform mobile development (React Native & Expo)",
+        "Cross-platform mobile development (Flutter & Dart)",
         "Native capabilities, background processing, and device APIs",
         "UI/UX engineering, fluid touch physics, and 120Hz interactions",
         "Mobile application architecture, state flow, and App Store releases",
       ],
       technologies: [
-        "React Native",
-        "Expo",
-        "TypeScript",
+        "Flutter",
+        "Dart",
         "Kotlin",
         "Swift",
         "Android Studio",

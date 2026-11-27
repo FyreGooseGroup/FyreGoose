@@ -30,7 +30,7 @@ const PROTOTYPES = [
     accent: "#f59e0b",
     description:
       "An internal mobile architecture prototype exploring resilient local-first data persistence, deterministic conflict resolution, and background queue synchronization for zero-latency mobile interfaces.",
-    tech: ["React Native", "TypeScript", "SQLite", "State Sync"],
+    tech: ["Flutter", "Dart", "SQLite", "State Sync"],
     status: "Prototype // In Development",
   },
   {

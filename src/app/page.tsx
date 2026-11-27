@@ -150,7 +150,7 @@ export default function Home() {
                     An internal mobile architecture prototype exploring resilient local-first data persistence, deterministic conflict resolution, and background queue synchronization for zero-latency mobile interfaces.
                   </p>
                   <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
-                    {["React Native", "TypeScript", "SQLite", "State Sync"].map((t) => (
+                    {["Flutter", "Dart", "SQLite", "State Sync"].map((t) => (
                       <span key={t} className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#94a3b8] border border-white/[0.08]">
                         {t}
                       </span>

@@ -111,11 +111,11 @@ export default function AboutPage() {
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef] leading-snug">
-                    &ldquo;To build meaningful technology that helps businesses grow, improves people&rsquo;s lives, and creates new opportunities for the future.&rdquo;
+                    &ldquo;To shape a future where technology advances humanity, not replaces it.&rdquo;
                   </h2>
                 </div>
                 <p className="text-sm text-[#9da2a8] leading-relaxed font-light pt-4 border-t border-white/[0.08]">
-                  Our long-term ambition is to create enduring, positive change through software. We aspire to build technology that not only meets immediate commercial needs but also opens doors, fosters economic participation, and creates sustainable value for communities.
+                  We believe technological advancement should strengthen humanity rather than diminish it. Our vision is to build software that helps people become more capable, connected, creative, and compassionate while preserving human values, empathy, and emotional connection.
                 </p>
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function AboutPage() {
                   STUDIO DIRECTION
                 </span>
                 <span className="text-[11px] font-mono text-[#9da2a8] px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08]">
-                  FOUNDER &amp; LEAD SOFTWARE ENGINEER
+                  FOUNDER &amp; ENGINEERING LEADERSHIP
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
@@ -204,33 +204,30 @@ export default function AboutPage() {
             <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6">
               <div className="space-y-4 text-base text-[#9da2a8] leading-relaxed font-light">
                 <p>
-                  Second Raven is founded and led by its Lead Software Engineer, who sets the studio&rsquo;s engineering standards, architectural direction, and product roadmap.
+                  SECOND RAVEN was founded by Janith Perera, driven by a passion for software engineering, creative problem-solving, and intelligent technology. He leads the engineering direction and product development with a focus on building meaningful software and exploring new technological possibilities.
                 </p>
                 <p>
-                  Rather than operating with layers of administrative overhead, leadership at Second Raven is directly engaged with software design, systems architecture, and code. This hands-on approach ensures that every client engagement and internal product benefits from consistent standards, direct communication, and deep technical accountability.
-                </p>
-                <p>
-                  As the studio expands its work across mobile applications, cloud platforms, and applied artificial intelligence, the founder guides Second Raven&rsquo;s evolution toward building an enduring, technology-driven enterprise.
+                  Rather than operating with administrative layers, engineering leadership at Second Raven remains actively engaged with system architecture, core software implementation, and direct technical review. This ensures that every client engagement and internal product benefits from consistent standards, robust foundations, and direct accountability.
                 </p>
               </div>
 
               <div className="pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1">
+                  <p className="text-xs font-mono text-[#858b91]">FOUNDER</p>
+                  <p className="text-sm font-medium text-[#f1f2ef]">
+                    Janith Perera
+                  </p>
+                </div>
+                <div className="space-y-1">
                   <p className="text-xs font-mono text-[#858b91]">ROLE</p>
                   <p className="text-sm font-medium text-[#f1f2ef]">
-                    Founder &amp; Lead Software Engineer
+                    Founder &amp; AI/ML Software Engineer
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-mono text-[#858b91]">PRIMARY FOCUS</p>
+                  <p className="text-xs font-mono text-[#858b91]">BACKGROUND</p>
                   <p className="text-sm font-medium text-[#f1f2ef]">
-                    Engineering Direction &amp; Systems Architecture
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-xs font-mono text-[#858b91]">LONG-TERM GOAL</p>
-                  <p className="text-sm font-medium text-[#f1f2ef]">
-                    Building Useful Technology Solutions
+                    BSc (Hons) in Computer Science
                   </p>
                 </div>
               </div>

@@ -26,7 +26,7 @@ export const TECHNOLOGY_DOMAINS: TechnologyDomain[] = [
     badge: "Mobile Application Engineering",
     title: "Mobile Application Development",
     description: "Designing and engineering modern mobile applications for meaningful digital experiences.",
-    technologies: ["React Native", "Expo", "TypeScript", "Kotlin", "Swift"],
+    technologies: ["Flutter", "Dart", "Kotlin", "Swift"],
     accentColor: "#f59e0b", // Warm Amber / Golden
     glowColor: "rgba(245, 158, 11, 0.22)",
     bgTint: "rgba(245, 158, 11, 0.06)",

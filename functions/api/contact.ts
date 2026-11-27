@@ -118,7 +118,7 @@ export const onRequestPost = async (context: {
     }
 
     const apiKey = env.RESEND_API_KEY;
-    const recipient = env.CONTACT_EMAIL || "contact.secondravel@gmail.com";
+    const recipient = env.CONTACT_EMAIL || "contact.secondraven@gmail.com";
     const fromEmail = env.FROM_EMAIL || "Second Raven <onboarding@resend.dev>";
 
     if (!apiKey) {
@@ -126,7 +126,7 @@ export const onRequestPost = async (context: {
         {
           success: false,
           error:
-            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.secondravel@gmail.com or via WhatsApp.",
+            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.secondraven@gmail.com or via WhatsApp.",
           unconfigured: true,
         },
         503
@@ -148,7 +148,7 @@ export const onRequestPost = async (context: {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>New Project Inquiry — Second Raven</title>
+  <title>New Project Inquiry — SECOND RAVEN</title>
 </head>
 <body style="margin:0;padding:24px;background-color:#0b0d10;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f1f2ef;">
   <div style="max-width:600px;margin:0 auto;background-color:#12161a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">
@@ -157,14 +157,14 @@ export const onRequestPost = async (context: {
         SECOND RAVEN &bull; TRANSMISSION DISPATCH
       </p>
       <h1 style="margin:0;font-size:22px;font-weight:400;color:#f1f2ef;letter-spacing:-0.02em;">
-        New Project Inquiry Received
+        New Project Inquiry — SECOND RAVEN
       </h1>
     </div>
 
     <div style="padding:32px;">
       <table style="width:100%;border-collapse:collapse;margin-bottom:28px;">
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;width:140px;text-transform:uppercase;">Client / Sender</td>
+          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;width:140px;text-transform:uppercase;">Visitor Name</td>
           <td style="padding:8px 0;font-size:14px;color:#f1f2ef;font-weight:500;">${safeName}</td>
         </tr>
         <tr>
@@ -174,22 +174,22 @@ export const onRequestPost = async (context: {
           </td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Organization</td>
+          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Organization / Venture</td>
           <td style="padding:8px 0;font-size:14px;color:#f1f2ef;">${safeOrg}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Discipline</td>
+          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Technology Domain</td>
           <td style="padding:8px 0;font-size:13px;font-family:monospace;color:#f59e0b;">${safeDomain}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Timestamp</td>
+          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Date &amp; Time (UTC)</td>
           <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#9da2a8;">${safeTime}</td>
         </tr>
       </table>
 
       <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;">
         <p style="margin:0 0 12px 0;font-size:11px;font-family:monospace;letter-spacing:0.18em;color:#858b91;text-transform:uppercase;">
-          PROJECT SPECIFICATION &amp; TECHNICAL SCOPE
+          COMPLETE INQUIRY DETAILS &amp; TECHNICAL SCOPE
         </p>
         <div style="background-color:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;font-size:14px;line-height:1.6;color:#d1d5db;">
           ${safeMessage}
@@ -207,20 +207,21 @@ export const onRequestPost = async (context: {
     `.trim();
 
     const textContent = `
-SECOND RAVEN — NEW PROJECT INQUIRY
+NEW PROJECT INQUIRY — SECOND RAVEN
 
-Sender: ${name}
-Email: ${email}
-Organization: ${organization || "Not specified"}
-Primary Domain: ${domainLabel}
-Timestamp: ${timestamp}
+Visitor Name: ${name}
+Work Email: ${email}
+Organization / Venture: ${organization || "Not specified"}
+Primary Technology Domain: ${domainLabel}
+Submission Date & Time (UTC): ${timestamp}
 
---- PROJECT SPECIFICATION & TECHNICAL SCOPE ---
+--- COMPLETE INQUIRY DETAILS ---
 
 ${message}
 
 ---
-Delivered via Second Raven Contact Portal. Reply directly to ${email}.
+Delivered via SECOND RAVEN Contact Portal to contact.secondraven@gmail.com.
+Reply-To: ${email}
     `.trim();
 
     const resendRes = await fetch("https://api.resend.com/emails", {
@@ -233,7 +234,7 @@ Delivered via Second Raven Contact Portal. Reply directly to ${email}.
         from: fromEmail,
         to: [recipient],
         reply_to: email,
-        subject: `Project Inquiry: [${domainLabel}] — ${name}`,
+        subject: "New Project Inquiry — SECOND RAVEN",
         html: htmlContent,
         text: textContent,
       }),
@@ -245,7 +246,7 @@ Delivered via Second Raven Contact Portal. Reply directly to ${email}.
         {
           success: false,
           error:
-            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.secondravel@gmail.com or via WhatsApp.",
+            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.secondraven@gmail.com or via WhatsApp.",
           providerDetail: errText,
         },
         502
@@ -256,7 +257,7 @@ Delivered via Second Raven Contact Portal. Reply directly to ${email}.
 
     return jsonResponse({
       success: true,
-      message: "Inquiry successfully transmitted.",
+      message: "Your inquiry has been successfully transmitted. Thank you for contacting SECOND RAVEN.",
       id: data?.id,
     });
   } catch {

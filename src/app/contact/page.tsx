@@ -54,11 +54,13 @@ export default function ContactPage() {
 
                   <div className="pt-2">
                     <a
-                      href={`mailto:${BRAND_CONFIG.contact.email}`}
+                      id="formal-contact-email-btn"
+                      href="mailto:contact.secondraven@gmail.com"
+                      aria-label="Send formal email to contact.secondraven@gmail.com"
                       className="group inline-flex items-center gap-3 px-4 sm:px-5 py-3 rounded-xl bg-white/[0.03] border border-white/15 hover:border-[#3aafa9] hover:bg-[#3aafa9]/10 transition-all text-[12px] sm:text-sm font-mono text-[#f1f2ef] hover:text-[#3aafa9] w-full"
                     >
                       <span className="text-base text-[#3aafa9] shrink-0">✉</span>
-                      <span className="break-all sm:break-normal">{BRAND_CONFIG.contact.email}</span>
+                      <span className="break-all sm:break-normal">contact.secondraven@gmail.com</span>
                       <span className="ml-auto text-xs opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0">&rarr;</span>
                     </a>
                   </div>

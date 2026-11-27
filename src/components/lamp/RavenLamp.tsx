@@ -25,7 +25,7 @@ export const LAMP_DOMAINS: LampDomain[] = [
     badge: "iOS & Android Engineering",
     title: "Mobile Application Development",
     description: "Designing and engineering modern mobile applications for meaningful digital experiences.",
-    technologies: ["React Native", "Expo", "TypeScript", "Kotlin", "Swift"],
+    technologies: ["Flutter", "Dart", "Kotlin", "Swift"],
     colorName: "Warm Amber / Golden",
     beamColor: "#f59e0b",
     beamGlow: "rgba(245, 158, 11, 0.28)",
