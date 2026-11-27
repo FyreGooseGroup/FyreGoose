@@ -5,55 +5,66 @@ import Footer from "@/components/navigation/Footer";
 import { BRAND_CONFIG } from "@/config/brand";
 
 export const metadata = {
-  title: `Projects & Demonstrations — ${BRAND_CONFIG.name}`,
+  title: `Projects & Portfolio — ${BRAND_CONFIG.name}`,
   description:
-    "Engineering demonstrations, architectural prototypes, and software craft from Second Raven across mobile, web, backend, and applied AI.",
+    "Client engineering work, architectural prototypes, and software craft from Second Raven across mobile, web, backend, and applied AI.",
 };
 
 const PROTOTYPES = [
   {
-    id: "mobile-sync",
+    id: "client-lending",
     ordinal: "01",
+    title: "Mobile Lending Management System",
+    domain: "Mobile Application Engineering",
+    accent: "#f59e0b",
+    description:
+      "A tailored mobile lending and portfolio management system engineered for an active commercial client. Integrates borrower profile tracking, repayment schedule calculation, and field operational workflows under strict client confidentiality.",
+    tech: ["Mobile Architecture", "Offline Persistence", "REST APIs", "Role-Based Security"],
+    status: "Client Project // Confidential",
+  },
+  {
+    id: "mobile-sync",
+    ordinal: "02",
     title: "Offline-First State Synchronization Engine",
     domain: "Mobile Application Engineering",
     accent: "#f59e0b",
     description:
-      "A resilient local-first mobile architecture demonstrating deterministic conflict resolution, background queue synchronization, and zero-latency local optimistic updates.",
-    tech: ["React Native", "TypeScript", "SQLite", "CRDT"],
-    status: "Active Architecture Prototype",
+      "An internal mobile architecture prototype exploring resilient local-first data persistence, deterministic conflict resolution, and background queue synchronization for zero-latency mobile interfaces.",
+    tech: ["React Native", "TypeScript", "SQLite", "State Sync"],
+    status: "Prototype // In Development",
   },
   {
     id: "backend-streaming",
-    ordinal: "02",
+    ordinal: "03",
     title: "High-Throughput Asynchronous Event Pipeline",
     domain: "Backend & Cloud Systems",
     accent: "#a78bfa",
     description:
-      "Distributed event-driven backend service processing real-time telemetry streams with Redis pub/sub, FastAPI async coroutines, and partitioned PostgreSQL persistence.",
-    tech: ["Python", "FastAPI", "Redis", "PostgreSQL", "Docker"],
-    status: "Backend Benchmark Harness",
+      "An internal backend benchmark harness exploring high-throughput asynchronous telemetry ingestion, partitioned pub/sub queue dispatching, and distributed persistence patterns.",
+    tech: ["Python", "FastAPI", "Redis Pub/Sub", "PostgreSQL", "Docker"],
+    status: "Architecture Benchmark // Lab",
   },
   {
     id: "ai-vision",
-    ordinal: "03",
+    ordinal: "04",
     title: "On-Device Neural Document & Vision Analysis Pipeline",
     domain: "Applied AI & Intelligent Systems",
     accent: "#22d3ee",
     description:
-      "Real-time edge computer vision model for document perspective rectification, localized OCR extraction, and semantic text structuring running with low latency.",
-    tech: ["PyTorch", "OpenCV", "Python", "Mobile Edge ML"],
-    status: "Applied Intelligence Lab",
+      "An exploratory machine intelligence pipeline evaluating on-device neural vision models for document perspective rectification and low-latency optical character recognition at the edge.",
+    tech: ["Edge ML", "Computer Vision", "Python", "PyTorch"],
+    status: "Research Experiment // Lab",
   },
   {
     id: "web-reactive",
-    ordinal: "04",
+    ordinal: "05",
     title: "Reactive Modular Web Experience Harness",
     domain: "Modern Web Application Engineering",
     accent: "#38bdf8",
     description:
-      "Next.js App Router performance benchmark demonstrating sub-50ms TTFB, responsive layout composition, dynamic component streaming, and headless state coordination.",
+      "The active modular architecture powering the Second Raven web presence. Demonstrates modern component composition, sub-50ms initial render performance, and zero-runtime style extraction.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    status: "Web Architecture Lab",
+    status: "Active Implementation // Production",
   },
 ];
 
@@ -75,7 +86,7 @@ export default function ProjectsPage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              We demonstrate software engineering capability through working systems. Explore our internal prototypes, architecture benchmarks, and technical demonstrations across mobile, web, backend, and applied AI.
+              We demonstrate software engineering capability through working systems. Explore our client implementations, architecture benchmarks, and technical demonstrations across mobile, web, backend, and applied AI.
             </p>
           </div>
         </section>
@@ -85,9 +96,9 @@ export default function ProjectsPage() {
           <div className="hamol-container space-y-12">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
               <span className="hamol-eyebrow text-[#3aafa9]">
-                ACTIVE REPOSITORIES &bull; LAB EXPERIMENTS
+                CLIENT WORK &bull; PROTOTYPES &bull; LAB
               </span>
-              <span className="hamol-eyebrow">04 BENCHMARKS</span>
+              <span className="hamol-eyebrow">05 REPOSITORIES</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -138,10 +149,10 @@ export default function ProjectsPage() {
                 COMMERCIAL INQUIRIES
               </p>
               <h3 className="text-2xl font-normal text-[#f1f2ef]">
-                Building a bespoke software system?
+                Planning a bespoke software system?
               </h3>
               <p className="text-sm text-[#9da2a8] leading-relaxed font-light">
-                We partner with select founders and businesses to architect and engineer production software across mobile, web, and cloud under strict non-disclosure protocols.
+                We collaborate directly with founders and businesses to architect and engineer dependable software across mobile, web, and cloud. Direct communication with active software engineers, respecting complete confidentiality.
               </p>
               <div className="pt-2">
                 <Link

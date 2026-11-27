@@ -36,7 +36,7 @@ export default function ServicesPage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              We design and engineer modern digital systems across mobile platforms, web applications, distributed backend infrastructure, applied machine intelligence, and in-house proprietary software products.
+              We approach software development through interconnected disciplines. Led by core mobile application engineering, our technical roadmap spans modern web platforms, scalable backend services, applied machine intelligence, and in-house technology exploration.
             </p>
 
             <div className="pt-2">
@@ -157,7 +157,7 @@ export default function ServicesPage() {
               Planning a new digital product?
             </h2>
             <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
-              We partner with founders and technical leaders to architect, engineer, and deploy scalable digital systems across mobile, web, and cloud.
+              We work directly with founders, startups, and technical creators to architect, engineer, and deploy dependable software systems. Direct collaboration with active software engineers from first principles to production.
             </p>
             <div className="pt-2">
               <Link

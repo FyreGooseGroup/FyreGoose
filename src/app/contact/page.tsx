@@ -104,9 +104,9 @@ export default function ContactPage() {
                       <span className="text-[#3aafa9] font-mono">01.</span>
                       <span>
                         <strong className="text-[#f1f2ef] font-medium block">
-                          Mutual NDA Protection
+                          Confidentiality &amp; Discretion
                         </strong>
-                        We respect your intellectual property. All project discussions can be conducted under mutual non-disclosure agreements.
+                        We respect your intellectual property. All proprietary discussions can be conducted under mutual non-disclosure agreements prior to reviewing technical details.
                       </span>
                     </div>
 
@@ -114,9 +114,9 @@ export default function ContactPage() {
                       <span className="text-[#3aafa9] font-mono">02.</span>
                       <span>
                         <strong className="text-[#f1f2ef] font-medium block">
-                          Architectural Assessment
+                          Direct Engineering Assessment
                         </strong>
-                        We evaluate project viability, technical constraints, and roadmap feasibility within 48 business hours.
+                        Inquiries are evaluated directly by active software engineers to provide realistic feedback on architectural feasibility, platform constraints, and delivery milestones.
                       </span>
                     </div>
                   </div>

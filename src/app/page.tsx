@@ -109,45 +109,57 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Card 1 */}
-              <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#f59e0b]">01 // MOBILE &amp; ARCHITECTURE</span>
-                  <span className="status-active-dot" />
+              {/* Card 1: Genuine Client Project */}
+              <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs text-[#f59e0b]">01 // CLIENT WORK &bull; MOBILE</span>
+                    <span className="status-active-dot" />
+                  </div>
+                  <h3 className="text-2xl font-normal text-[#f1f2ef]">
+                    Mobile Lending Management System
+                  </h3>
+                  <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
+                    A tailored mobile lending and portfolio management system engineered for an active commercial client. Integrates borrower profile tracking, repayment schedule calculation, and field operational workflows under strict client confidentiality.
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
+                    {["Mobile Architecture", "Offline Persistence", "REST APIs", "Role-Based Security"].map((t) => (
+                      <span key={t} className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#9da2a8] border border-white/[0.08]">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="text-2xl font-normal text-[#f1f2ef]">
-                  Offline-First State Synchronization Engine
-                </h3>
-                <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
-                  A resilient local-first mobile architecture demonstrating deterministic conflict resolution, background queue synchronization, and zero-latency local optimistic updates.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
-                  {["React Native", "TypeScript", "SQLite", "CRDT"].map((t) => (
-                    <span key={t} className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#9da2a8] border border-white/[0.08]">
-                      {t}
-                    </span>
-                  ))}
+                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#858b91]">
+                  <span>Client Project // Confidential</span>
+                  <span className="text-[#f59e0b]">↗</span>
                 </div>
               </div>
 
-              {/* Card 2 */}
-              <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#a78bfa]">03 // BACKEND &amp; CLOUD</span>
-                  <span className="status-active-dot" />
+              {/* Card 2: Architecture Prototype */}
+              <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all flex flex-col justify-between">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs text-[#f59e0b]">02 // ARCHITECTURE PROTOTYPE</span>
+                    <span className="status-active-dot" />
+                  </div>
+                  <h3 className="text-2xl font-normal text-[#f1f2ef]">
+                    Offline-First State Synchronization Engine
+                  </h3>
+                  <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
+                    An internal mobile architecture prototype exploring resilient local-first data persistence, deterministic conflict resolution, and background queue synchronization for zero-latency mobile interfaces.
+                  </p>
+                  <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
+                    {["React Native", "TypeScript", "SQLite", "State Sync"].map((t) => (
+                      <span key={t} className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#94a3b8] border border-white/[0.08]">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <h3 className="text-2xl font-normal text-[#f1f2ef]">
-                  High-Throughput Asynchronous Event Pipeline
-                </h3>
-                <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
-                  Distributed event-driven backend service processing real-time telemetry streams with Redis pub/sub, FastAPI async coroutines, and partitioned PostgreSQL persistence.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
-                  {["Python", "FastAPI", "Redis", "PostgreSQL", "Docker"].map((t) => (
-                    <span key={t} className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#94a3b8] border border-white/[0.08]">
-                      {t}
-                    </span>
-                  ))}
+                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#858b91]">
+                  <span>Prototype // In Development</span>
+                  <span className="text-[#f59e0b]">↗</span>
                 </div>
               </div>
             </div>

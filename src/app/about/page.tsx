@@ -28,7 +28,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              Second Raven is an independent technology and software development studio. Built on first principles, we architect, design, and build modern digital systems across mobile platforms, web applications, distributed backend infrastructure, and applied machine intelligence.
+              Second Raven is an independent software development studio. Currently focused on mobile application engineering, we build modern digital products with a long-term trajectory toward broader software systems, distributed cloud backends, and applied machine intelligence.
             </p>
           </div>
         </section>
@@ -44,10 +44,10 @@ export default function AboutPage() {
                     A second attempt. A renewed perspective.
                   </h2>
                   <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
-                    The name Second Raven carries personal significance. An earlier technology venture founded as Raven in 2017 did not unfold as anticipated. Rather than abandoning the vision, Second Raven represents a second attempt—a deliberate new chapter shaped by experience, humility, and a deeper commitment to uncompromising engineering craft.
+                    The name Second Raven carries personal meaning. An earlier technology venture founded as Raven in 2017 did not unfold as anticipated. Rather than abandoning the vision, Second Raven represents a second attempt—a deliberate new chapter shaped by experience, humility, and a deeper commitment to uncompromising engineering craft.
                   </p>
                   <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
-                    Our long-term trajectory is to evolve into an enduring technology business spanning mobile engineering, modern web platforms, distributed cloud architecture, applied artificial intelligence, and proprietary in-house software products.
+                    Our primary focus today is mobile application development—crafting performant, offline-resilient, and thoughtfully engineered user experiences. Our long-term trajectory is to evolve into an enduring technology studio working across software engineering, web systems, cloud infrastructure, and practical machine intelligence.
                   </p>
                 </div>
               </div>
@@ -76,7 +76,16 @@ export default function AboutPage() {
                     03. Purposeful Technological Exploration
                   </h3>
                   <p className="text-sm text-[#9da2a8] leading-relaxed font-light">
-                    We maintain an engineering lab where we research new platform capabilities, prototype experimental algorithms, and build internal utilities. We believe practical innovation emerges from rigorous experimentation, not marketing slogans.
+                    We maintain an internal engineering lab where we research new platform capabilities, prototype experimental algorithms, and evaluate emerging technologies. Practical innovation emerges from rigorous experimentation, not marketing slogans.
+                  </p>
+                </div>
+
+                <div className="p-8 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-3">
+                  <h3 className="text-xl font-normal text-[#f1f2ef]">
+                    04. Thoughtful Software Engineering
+                  </h3>
+                  <p className="text-sm text-[#9da2a8] leading-relaxed font-light">
+                    We value clarity over cleverness, robust type safety, automated verification, and maintainable software craft. Every line of code is written with long-term reliability and platform stability in mind.
                   </p>
                 </div>
               </div>
