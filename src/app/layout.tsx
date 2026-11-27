@@ -32,6 +32,14 @@ export const metadata: Metadata = {
     "Cloud Architecture",
   ],
   authors: [{ name: BRAND_CONFIG.name }],
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico" },
+    ],
+    shortcut: "/icon.png",
+    apple: "/apple-icon.png",
+  },
   robots: {
     index: true,
     follow: true,

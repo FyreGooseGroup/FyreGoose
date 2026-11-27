@@ -14,7 +14,7 @@ export const BRAND_CONFIG = {
 
   // Contact Channels (Official Direct Communications)
   contact: {
-    email: "contact.secondravel@gmail.com",
+    email: "contact.secondraven@gmail.com",
     whatsappUrl: "https://wa.me/94713078434",
     // Important: Phone number is not displayed as text anywhere on the website per brand guidelines
   },
@@ -25,6 +25,9 @@ export const BRAND_CONFIG = {
     logo: "/logothe.png",
     // LOGO 2: Central 3D Logo Artifact (Isolated bird silhouette)
     artifact: "/17955206logo olny04914.png",
+    // Favicon & Browser Tab Icons (derived from /New Projethe only ct.png)
+    favicon: "/icon.png",
+    faviconIco: "/favicon.ico",
   },
 
   // Visual System & Provisional Brand Accent Tokens
