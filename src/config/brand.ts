@@ -22,7 +22,7 @@ export const BRAND_CONFIG = {
   // Official Logo Assets
   assets: {
     // LOGO 1: Official Website Logo (Header top-left, 2D transparent PNG)
-    logo: "/1795681logo witjh048823.png",
+    logo: "/logothe.png",
     // LOGO 2: Central 3D Logo Artifact (Isolated bird silhouette)
     artifact: "/17955206logo olny04914.png",
   },
