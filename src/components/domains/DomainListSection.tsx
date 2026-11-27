@@ -67,7 +67,7 @@ export default function DomainListSection() {
             </h2>
           </div>
           <p className="text-sm text-[#9da2a8] max-w-sm">
-            Five connected technology domains working together as one unified software engineering ecosystem.
+            Five interconnected technology domains spanning core commercial engineering, supporting capabilities, and long-term research.
           </p>
         </div>
 

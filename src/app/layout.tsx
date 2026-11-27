@@ -34,10 +34,11 @@ export const metadata: Metadata = {
   authors: [{ name: BRAND_CONFIG.name }],
   icons: {
     icon: [
+      { url: "/favicon.png", type: "image/png" },
       { url: "/icon.png", type: "image/png" },
       { url: "/favicon.ico" },
     ],
-    shortcut: "/icon.png",
+    shortcut: "/favicon.png",
     apple: "/apple-icon.png",
   },
   robots: {

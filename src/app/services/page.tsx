@@ -36,7 +36,7 @@ export default function ServicesPage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              We approach software development through interconnected disciplines. Led by core mobile application engineering, our technical roadmap spans modern web platforms, scalable backend services, applied machine intelligence, and in-house technology exploration.
+              SECOND RAVEN approaches software development through interconnected disciplines. Led by our core commercial focus in mobile application engineering, our capabilities span modern web platforms, reliable backend services, applied machine intelligence, and technical experimentation.
             </p>
 
             <div className="pt-2">

@@ -104,8 +104,8 @@ export default function Footer() {
               <li>01. Mobile Application Development</li>
               <li>02. Web Application Development</li>
               <li>03. Backend Engineering & Cloud Systems</li>
-              <li>04. Artificial Intelligence & Intelligent Systems</li>
-              <li>05. Software Engineering & Proprietary Products</li>
+              <li>04. Applied Artificial Intelligence &amp; Intelligent Systems</li>
+              <li>05. Software Engineering &amp; Innovation</li>
             </ul>
           </div>
         </div>

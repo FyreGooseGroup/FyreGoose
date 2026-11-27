@@ -108,7 +108,7 @@ export default function ContactPage() {
                         <strong className="text-[#f1f2ef] font-medium block">
                           Confidentiality &amp; Discretion
                         </strong>
-                        We respect your intellectual property. All proprietary discussions can be conducted under mutual non-disclosure agreements prior to reviewing technical details.
+                        We treat all project information, product ideas, and technical specifications with strict professional discretion and confidentiality.
                       </span>
                     </div>
 
@@ -116,9 +116,9 @@ export default function ContactPage() {
                       <span className="text-[#3aafa9] font-mono">02.</span>
                       <span>
                         <strong className="text-[#f1f2ef] font-medium block">
-                          Direct Engineering Assessment
+                          Direct Technical Communication
                         </strong>
-                        Inquiries are evaluated directly by active software engineers to provide realistic feedback on architectural feasibility, platform constraints, and delivery milestones.
+                        Your inquiry is reviewed directly from an engineering perspective to facilitate practical discussions on technical scope, platform choices, and architectural feasibility.
                       </span>
                     </div>
                   </div>

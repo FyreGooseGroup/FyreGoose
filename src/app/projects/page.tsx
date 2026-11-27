@@ -7,7 +7,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 export const metadata = {
   title: `Projects & Portfolio — ${BRAND_CONFIG.name}`,
   description:
-    "Client engineering work, architectural prototypes, and software craft from Second Raven across mobile, web, backend, and applied AI.",
+    "Client engineering work, architectural prototypes, and software craft from SECOND RAVEN across mobile, web, backend, and applied AI.",
 };
 
 const PROTOTYPES = [
@@ -15,56 +15,56 @@ const PROTOTYPES = [
     id: "client-lending",
     ordinal: "01",
     title: "Mobile Lending Management System",
-    domain: "Mobile Application Engineering",
+    domain: "Mobile Application Development",
     accent: "#f59e0b",
     description:
-      "A tailored mobile lending and portfolio management system engineered for an active commercial client. Integrates borrower profile tracking, repayment schedule calculation, and field operational workflows under strict client confidentiality.",
-    tech: ["Mobile Architecture", "Offline Persistence", "REST APIs", "Role-Based Security"],
+      "A custom mobile lending and portfolio management system engineered for an active commercial client. Integrates borrower profile tracking, repayment schedule calculation, and field operational workflows under strict client confidentiality.",
+    tech: ["Flutter", "Dart", "REST APIs", "Offline Storage"],
     status: "Client Project // Confidential",
   },
   {
     id: "mobile-sync",
     ordinal: "02",
     title: "Offline-First State Synchronization Engine",
-    domain: "Mobile Application Engineering",
+    domain: "Mobile Application Development",
     accent: "#f59e0b",
     description:
-      "An internal mobile architecture prototype exploring resilient local-first data persistence, deterministic conflict resolution, and background queue synchronization for zero-latency mobile interfaces.",
+      "An internal mobile architecture prototype exploring resilient local-first data persistence, conflict resolution, and background queue synchronization for responsive mobile interfaces.",
     tech: ["Flutter", "Dart", "SQLite", "State Sync"],
     status: "Prototype // In Development",
   },
   {
     id: "backend-streaming",
     ordinal: "03",
-    title: "High-Throughput Asynchronous Event Pipeline",
-    domain: "Backend & Cloud Systems",
+    title: "Asynchronous Event Pipeline",
+    domain: "Backend Engineering & Cloud Systems",
     accent: "#a78bfa",
     description:
-      "An internal backend benchmark harness exploring high-throughput asynchronous telemetry ingestion, partitioned pub/sub queue dispatching, and distributed persistence patterns.",
-    tech: ["Python", "FastAPI", "Redis Pub/Sub", "PostgreSQL", "Docker"],
-    status: "Architecture Benchmark // Lab",
+      "An internal backend exploration focusing on asynchronous task handling, queue-based message dispatching, and structured database persistence.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "Docker"],
+    status: "Internal Engineering Project",
   },
   {
     id: "ai-vision",
     ordinal: "04",
-    title: "On-Device Neural Document & Vision Analysis Pipeline",
-    domain: "Applied AI & Intelligent Systems",
+    title: "Document & Vision Analysis Pipeline",
+    domain: "Applied Artificial Intelligence",
     accent: "#22d3ee",
     description:
-      "An exploratory machine intelligence pipeline evaluating on-device neural vision models for document perspective rectification and low-latency optical character recognition at the edge.",
-    tech: ["Edge ML", "Computer Vision", "Python", "PyTorch"],
-    status: "Research Experiment // Lab",
+      "A computer vision exploration evaluating document perspective rectification, boundary detection, and image pre-processing for optical character recognition.",
+    tech: ["Python", "OpenCV", "Computer Vision", "PyTorch"],
+    status: "Research Experiment",
   },
   {
     id: "web-reactive",
     ordinal: "05",
-    title: "Reactive Modular Web Experience Harness",
-    domain: "Modern Web Application Engineering",
+    title: "Modern Web Application Platform",
+    domain: "Web Application Development",
     accent: "#38bdf8",
     description:
-      "The active modular architecture powering the Second Raven web presence. Demonstrates modern component composition, sub-50ms initial render performance, and zero-runtime style extraction.",
+      "The responsive, component-driven web architecture powering the SECOND RAVEN web presence. Built with modern React and Next.js standards, modular typography, and accessible UI engineering.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    status: "Active Implementation // Production",
+    status: "Production Implementation",
   },
 ];
 
@@ -86,7 +86,7 @@ export default function ProjectsPage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              We demonstrate software engineering capability through working systems. Explore our client implementations, architecture benchmarks, and technical demonstrations across mobile, web, backend, and applied AI.
+              We demonstrate software engineering capability through working systems. Explore our client implementations, architecture prototypes, and technical demonstrations across mobile, web, backend, and applied AI.
             </p>
           </div>
         </section>
@@ -96,9 +96,9 @@ export default function ProjectsPage() {
           <div className="hamol-container space-y-12">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
               <span className="hamol-eyebrow text-[#3aafa9]">
-                CLIENT WORK &bull; PROTOTYPES &bull; LAB
+                CLIENT WORK &bull; PROTOTYPES &bull; EXPERIMENTS
               </span>
-              <span className="hamol-eyebrow">05 REPOSITORIES</span>
+              <span className="hamol-eyebrow">SELECTED WORK</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -149,15 +149,15 @@ export default function ProjectsPage() {
                 COMMERCIAL INQUIRIES
               </p>
               <h3 className="text-2xl font-normal text-[#f1f2ef]">
-                Planning a bespoke software system?
+                Discuss an Engineering Engagement
               </h3>
-              <p className="text-sm text-[#9da2a8] leading-relaxed font-light">
-                We collaborate directly with founders and businesses to architect and engineer dependable software across mobile, web, and cloud. Direct communication with active software engineers, respecting complete confidentiality.
+              <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
+                We are actively accepting new mobile and software engineering engagements. Reach out to discuss project requirements, technical architecture, and implementation timelines.
               </p>
-              <div className="pt-2">
+              <div className="pt-4">
                 <Link
                   href="/contact"
-                  className="hamol-btn-primary text-xs sm:text-sm"
+                  className="hamol-btn-primary text-xs sm:text-sm inline-flex items-center gap-2"
                 >
                   <span>Initiate Consultation</span>
                   <ArrowUpRight className="h-4 w-4" />

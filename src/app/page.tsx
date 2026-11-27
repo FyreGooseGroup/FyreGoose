@@ -28,7 +28,7 @@ export default function Home() {
                 <div className="flex items-center gap-2">
                   <span className="status-active-dot" />
                   <p className="hamol-eyebrow !text-[11px] text-[#9da2a8]">
-                    SOFTWARE ENGINEERING &bull; STUDIO
+                    SOFTWARE ENGINEERING &bull; TECHNOLOGY
                   </p>
                 </div>
 
@@ -72,14 +72,14 @@ export default function Home() {
           <div className="hamol-container">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
               <div className="md:col-span-5 space-y-3">
-                <p className="hamol-eyebrow text-[#3aafa9]">SYSTEM INTEGRITY</p>
+                <p className="hamol-eyebrow text-[#3aafa9]">CONNECTED DISCIPLINES</p>
                 <h2 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef]">
-                  Architected from first principles. Connected everywhere.
+                  Interconnected engineering across core software domains.
                 </h2>
               </div>
               <div className="md:col-span-7">
                 <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
-                  Modern software does not exist in isolation. We engineer client touchpoints across mobile and web interfaces, backed by high-concurrency cloud infrastructure and augmented by machine intelligence into one cohesive, dependable software ecosystem.
+                  SECOND RAVEN works across interconnected technology disciplines. Our primary commercial focus is mobile application development, supported by modern web engineering capabilities. Backend systems, applied artificial intelligence, and software research represent ongoing development areas and our long-term engineering direction.
                 </p>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function Home() {
                     A tailored mobile lending and portfolio management system engineered for an active commercial client. Integrates borrower profile tracking, repayment schedule calculation, and field operational workflows under strict client confidentiality.
                   </p>
                   <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
-                    {["Mobile Architecture", "Offline Persistence", "REST APIs", "Role-Based Security"].map((t) => (
+                    {["Flutter", "Dart", "REST APIs", "Offline Storage"].map((t) => (
                       <span key={t} className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#9da2a8] border border-white/[0.08]">
                         {t}
                       </span>
@@ -147,7 +147,7 @@ export default function Home() {
                     Offline-First State Synchronization Engine
                   </h3>
                   <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
-                    An internal mobile architecture prototype exploring resilient local-first data persistence, deterministic conflict resolution, and background queue synchronization for zero-latency mobile interfaces.
+                    An internal mobile architecture prototype exploring resilient local-first data persistence, conflict resolution, and background queue synchronization for responsive mobile interfaces.
                   </p>
                   <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
                     {["Flutter", "Dart", "SQLite", "State Sync"].map((t) => (

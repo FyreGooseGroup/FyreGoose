@@ -7,7 +7,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 export const metadata = {
   title: `About — ${BRAND_CONFIG.name}`,
   description:
-    "Second Raven is an independent technology and software development studio building useful digital products and intelligent solutions across mobile, web, backend systems, and AI.",
+    "SECOND RAVEN is an independent software development brand building focused digital products and dependable software solutions across mobile, web, backend, and applied AI.",
 };
 
 const PHILOSOPHY_PRINCIPLES = [
@@ -58,7 +58,7 @@ export default function AboutPage() {
         <section className="py-20 sm:py-28 border-b border-white/[0.08]">
           <div className="hamol-container max-w-4xl space-y-6">
             <p className="hamol-eyebrow text-[#3aafa9]">
-              STUDIO IDENTITY &bull; 03
+              ABOUT SECOND RAVEN &bull; 03
             </p>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#f1f2ef] leading-[1.06]">
@@ -66,11 +66,11 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              Second Raven is an independent technology and software development studio. We build focused digital products and intelligent software solutions spanning mobile application engineering, modern web applications, scalable backend systems, and applied artificial intelligence.
+              SECOND RAVEN is an independent technology and software development brand. We build focused digital products and intelligent software solutions spanning mobile application engineering, modern web applications, backend services, and applied artificial intelligence.
             </p>
 
             <p className="text-base text-[#858b91] leading-relaxed font-light max-w-3xl">
-              As an independent studio, we emphasize disciplined engineering craft, thoughtful design, and direct collaboration. We work closely with our partners to turn complex requirements into robust, dependable software that delivers real-world value.
+              We emphasize disciplined engineering craft, thoughtful design, and direct collaboration. We work closely with our partners to turn complex requirements into robust, dependable software that delivers real-world value.
             </p>
           </div>
         </section>
@@ -95,7 +95,7 @@ export default function AboutPage() {
                   </h2>
                 </div>
                 <p className="text-sm text-[#9da2a8] leading-relaxed font-light pt-4 border-t border-white/[0.08]">
-                  We believe software engineering is most impactful when technical rigor meets creative problem-solving. By thoughtfully applying modern software practices and artificial intelligence, we create tools that simplify operations, unlock productivity, and help our partners thrive.
+                  We believe software engineering is most impactful when technical rigor meets creative problem-solving. By thoughtfully applying modern software practices and artificial intelligence, we create tools that simplify operations, unlock productivity, and help our partners succeed.
                 </p>
               </div>
 
@@ -136,7 +136,7 @@ export default function AboutPage() {
                     Our Engineering Philosophy
                   </h2>
                   <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
-                    At Second Raven, software development is an intentional craft. We avoid trendy buzzwords and overly complex architectures in favor of clear, robust, and verifiable solutions.
+                    At SECOND RAVEN, software development is an intentional craft. We avoid buzzwords and overly complex architectures in favor of clear, robust, and verifiable solutions.
                   </p>
                   <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
                     Every project we undertake is guided by five foundational principles that ensure technical integrity, performance, and long-term utility.
@@ -190,10 +190,10 @@ export default function AboutPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <span className="hamol-eyebrow text-[#3aafa9]">
-                  STUDIO DIRECTION
+                  LEADERSHIP &amp; DIRECTION
                 </span>
                 <span className="text-[11px] font-mono text-[#9da2a8] px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08]">
-                  FOUNDER &amp; ENGINEERING LEADERSHIP
+                  FOUNDER PROFILE
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
@@ -205,9 +205,6 @@ export default function AboutPage() {
               <div className="space-y-4 text-base text-[#9da2a8] leading-relaxed font-light">
                 <p>
                   SECOND RAVEN was founded by Janith Perera, driven by a passion for software engineering, creative problem-solving, and intelligent technology. He leads the engineering direction and product development with a focus on building meaningful software and exploring new technological possibilities.
-                </p>
-                <p>
-                  Rather than operating with administrative layers, engineering leadership at Second Raven remains actively engaged with system architecture, core software implementation, and direct technical review. This ensures that every client engagement and internal product benefits from consistent standards, robust foundations, and direct accountability.
                 </p>
               </div>
 
@@ -251,32 +248,26 @@ export default function AboutPage() {
                 Vibrato Foundation
               </h2>
               <p className="text-lg text-[#9da2a8] font-light leading-relaxed">
-                Extending our long-term ambition beyond commercial software development to expand educational access and create opportunities for future generations.
+                A planned future initiative focused on expanding educational opportunities for underprivileged students.
               </p>
             </div>
 
             <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6">
               <div className="flex items-center gap-3 text-xs font-mono text-[#858b91]">
                 <HeartHandshake className="h-4 w-4 text-[#a78bfa]" />
-                <span>PLANNED FUTURE SOCIAL-IMPACT MODEL</span>
+                <span>PLANNED SOCIAL IMPACT INITIATIVE</span>
               </div>
 
               <div className="space-y-4 text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
                 <p>
-                  Second Raven is built on the conviction that technological success carries a responsibility to create broader social value. As the studio grows and achieves financial stability, we plan to establish the <strong className="font-normal text-[#f1f2ef]">Vibrato Foundation</strong>—a dedicated initiative aimed at helping motivated students from financially disadvantaged backgrounds access high-quality educational opportunities.
-                </p>
-                <p>
-                  The initiative is conceived around a sustainable <strong className="font-normal text-[#f1f2ef]">pay-it-forward support model</strong>: students supported by the foundation will be encouraged, once established in their careers, to contribute back in time, mentorship, or resources to help future students access similar opportunities.
-                </p>
-                <p>
-                  The Vibrato Foundation is strictly a planned future initiative and is not currently operational. We share this vision openly to articulate the long-term principles and community commitments that guide Second Raven&rsquo;s development.
+                  Vibrato Foundation is a planned future initiative envisioned to expand educational opportunities for underprivileged students. Its primary focus will be education, with the broader ambition of creating meaningful opportunities for individuals and communities. Over time, the foundation may extend its work into other areas of social impact.
                 </p>
               </div>
 
               <div className="p-5 rounded-xl border border-white/[0.08] bg-white/[0.02] flex items-start gap-4">
                 <div className="h-2 w-2 rounded-full bg-[#a78bfa] mt-1.5 shrink-0" />
                 <p className="text-xs text-[#858b91] leading-relaxed">
-                  <span className="text-[#f1f2ef] font-medium">Transparency note:</span> The Vibrato Foundation represents our planned social impact framework. Formal programs, funding allocations, and educational partnerships will be established as Second Raven reaches defined commercial milestones.
+                  <span className="text-[#f1f2ef] font-medium">Transparency note:</span> Vibrato Foundation is a planned future initiative and is not currently operational. Formal programs, educational support, and initiatives will be introduced as SECOND RAVEN reaches future development milestones.
                 </p>
               </div>
             </div>
@@ -289,45 +280,42 @@ export default function AboutPage() {
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <span className="hamol-eyebrow text-[#34d399]">
-                  THE HORIZON
+                  DEVELOPMENT PATH
                 </span>
                 <span className="text-[11px] font-mono text-[#9da2a8] px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08]">
-                  STRATEGIC ROADMAP
+                  ENGINEERING ROADMAP
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
-                Our Long-Term Direction
+                Our Development Path
               </h2>
             </div>
 
             <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6">
               <div className="space-y-4 text-base text-[#9da2a8] leading-relaxed font-light">
                 <p>
-                  Second Raven is actively working toward growing into an enduring technology enterprise. Our trajectory begins with focused client engineering and specialized mobile application development, establishing a strong reputation for dependability and technical precision.
+                  SECOND RAVEN follows a measured, realistic development path. Our immediate focus centers on specialized mobile application engineering and dependable client software delivery.
                 </p>
                 <p>
-                  Over time, we aim to expand our engineering operations to develop proprietary digital products, intelligent software systems, and deep technology solutions that address complex challenges for businesses, organizations, and consumers worldwide.
-                </p>
-                <p>
-                  By balancing ambitious technological goals with measured, practical execution, Second Raven is building a foundation capable of lasting innovation.
+                  As our engineering capabilities grow, we intend to integrate practical machine learning solutions, develop internal developer tooling, and explore proprietary software concepts that solve meaningful challenges.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/[0.08]">
                 <div className="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02] space-y-1.5">
                   <span className="text-xs font-mono text-[#34d399]">PHASE 01</span>
-                  <p className="text-sm font-medium text-[#f1f2ef]">Studio Foundations</p>
-                  <p className="text-xs text-[#858b91] font-light">Client engineering, mobile excellence, and rigorous craft.</p>
+                  <p className="text-sm font-medium text-[#f1f2ef]">Engineering Foundations</p>
+                  <p className="text-xs text-[#858b91] font-light">Focused client engineering, mobile development excellence, and reliable software craft.</p>
                 </div>
                 <div className="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02] space-y-1.5">
                   <span className="text-xs font-mono text-[#38bdf8]">PHASE 02</span>
                   <p className="text-sm font-medium text-[#f1f2ef]">Intelligent Systems</p>
-                  <p className="text-xs text-[#858b91] font-light">Applied AI solutions, scalable backends, and proprietary tools.</p>
+                  <p className="text-xs text-[#858b91] font-light">Practical AI integrations, dependable backend services, and internal tooling.</p>
                 </div>
                 <div className="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02] space-y-1.5">
                   <span className="text-xs font-mono text-[#a78bfa]">PHASE 03</span>
-                  <p className="text-sm font-medium text-[#f1f2ef]">Technology Enterprise</p>
-                  <p className="text-xs text-[#858b91] font-light">Enduring software products and the Vibrato Foundation initiative.</p>
+                  <p className="text-sm font-medium text-[#f1f2ef]">Future Direction</p>
+                  <p className="text-xs text-[#858b91] font-light">Proprietary software solutions and social impact through the Vibrato Foundation.</p>
                 </div>
               </div>
             </div>
@@ -338,10 +326,10 @@ export default function AboutPage() {
         <section className="py-24 bg-[#0b0e11]">
           <div className="hamol-container text-center max-w-xl mx-auto space-y-6">
             <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
-              Work with Second Raven
+              Work with SECOND RAVEN
             </h2>
             <p className="text-sm sm:text-base text-[#9da2a8] font-light">
-              We are currently accepting new client engineering projects and strategic technology collaborations.
+              We are currently accepting new client engineering projects and technical collaborations.
             </p>
             <div className="pt-2">
               <Link

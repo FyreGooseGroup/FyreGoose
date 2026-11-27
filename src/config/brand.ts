@@ -8,9 +8,9 @@ export const BRAND_CONFIG = {
   year: 2026,
   tagline: "Software Engineering & Technology",
   positioning:
-    "Second Raven is an independent software development studio. We architect, design, and build modern digital systems across mobile applications, web platforms, scalable backend infrastructure, and intelligent software integrations.",
+    "SECOND RAVEN is an independent software development brand. We architect, design, and build modern digital systems across mobile applications, web platforms, backend services, and intelligent software integrations.",
   description:
-    "Second Raven is an independent software engineering studio. Modern mobile application engineering, web platforms, backend systems, applied AI, and proprietary software products.",
+    "SECOND RAVEN is an independent software development brand. Modern mobile application engineering, web platforms, backend systems, applied AI, and software engineering.",
 
   // Contact Channels (Official Direct Communications)
   contact: {
@@ -25,8 +25,8 @@ export const BRAND_CONFIG = {
     logo: "/logothe.png",
     // LOGO 2: Central 3D Logo Artifact (Isolated bird silhouette)
     artifact: "/17955206logo olny04914.png",
-    // Favicon & Browser Tab Icons (derived from /New Projethe only ct.png)
-    favicon: "/icon.png",
+    // Favicon & Browser Tab Icons
+    favicon: "/favicon.png",
     faviconIco: "/favicon.ico",
   },
 
@@ -68,13 +68,13 @@ export const BRAND_CONFIG = {
       badge: "Mobile Application Engineering",
       tagline: "Native Capabilities, Responsive Touch & Fluid UI",
       description:
-        "Architecting high-performance mobile applications across Android and iOS platforms. Native device capabilities, fluid gestures, robust offline synchronization, and complete App Store deployment.",
+        "Engineering responsive, well-crafted mobile applications across Android and iOS platforms. Utilizing Flutter and Dart for cross-platform efficiency alongside native platform integrations, clean state flow, and dependable offline persistence.",
       focus: [
         "Android and iOS application development",
         "Cross-platform mobile development (Flutter & Dart)",
-        "Native capabilities, background processing, and device APIs",
-        "UI/UX engineering, fluid touch physics, and 120Hz interactions",
-        "Mobile application architecture, state flow, and App Store releases",
+        "Native device capabilities, background processing, and platform APIs",
+        "Responsive UI engineering, fluid touch interactions, and intuitive layouts",
+        "Mobile architecture, clean state management, and App Store releases",
       ],
       technologies: [
         "Flutter",
@@ -85,7 +85,7 @@ export const BRAND_CONFIG = {
         "Xcode",
       ],
       geometryName: "The Layered Mobile-Device Glass Structure",
-      priority: "Active Commercial Focus",
+      priority: "Primary Commercial Focus",
     },
     {
       id: "web",
@@ -93,14 +93,14 @@ export const BRAND_CONFIG = {
       title: "Web Application Development",
       shortTitle: "Web Applications",
       badge: "Modern Web Application Engineering",
-      tagline: "Frontend Engineering, Next.js & Full-Stack Systems",
+      tagline: "Modern Web Applications, Responsive Interfaces & Frontend Architecture",
       description:
-        "Building resilient, responsive web applications and browser-based digital experiences with modern web standards, component modularity, and cloud-scale performance.",
+        "Building responsive, reliable web applications and digital interfaces with modern web standards, modular component architecture, and clean client-server integration.",
       focus: [
         "Modern web application engineering",
-        "High-performance frontend architecture and state management",
+        "Frontend architecture and state management",
         "Responsive, accessible interfaces across all viewports",
-        "Interactive web experiences and fluid digital UI",
+        "Interactive web experiences and intuitive digital UI",
         "Full-stack and Progressive Web Applications (PWA)",
       ],
       technologies: [
@@ -113,7 +113,7 @@ export const BRAND_CONFIG = {
         "Tailwind CSS",
       ],
       geometryName: "The Interconnected Modular Lattice",
-      priority: "Active Commercial Focus",
+      priority: "Supporting Engineering Capability",
     },
     {
       id: "backend",
@@ -121,28 +121,26 @@ export const BRAND_CONFIG = {
       title: "Backend Engineering & Cloud Systems",
       shortTitle: "Backend & Cloud",
       badge: "Backend & Cloud Systems",
-      tagline: "Scalable APIs, Database Design & Cloud Infrastructure",
+      tagline: "RESTful APIs, Database Design & Cloud Services",
       description:
-        "Engineering high-concurrency backend services, robust database architectures, secure authentication pipelines, and containerized cloud systems that power modern applications.",
+        "Engineering reliable backend services, database structures, and cloud integrations to securely power mobile and web applications.",
       focus: [
-        "Backend application development and server-side logic",
-        "High-throughput REST and streaming APIs",
-        "Relational and distributed database architecture",
-        "Secure authentication, authorization, and token management",
-        "Cloud infrastructure, containerization, and third-party integrations",
+        "Backend API development and server-side business logic",
+        "Structured REST APIs and data endpoints",
+        "Relational database design and efficient query management",
+        "Authentication, authorization, and secure session handling",
+        "Cloud hosting, containerization, and service integration",
       ],
       technologies: [
         "Python",
         "FastAPI",
         "PostgreSQL",
         "SQLAlchemy",
-        "Redis",
         "Docker",
-        "AWS",
         "Git & GitHub",
       ],
       geometryName: "The Geometric Reactor Core & Orbital Conduits",
-      priority: "Active Commercial Focus",
+      priority: "Developing Cloud Systems",
     },
     {
       id: "ai",
@@ -150,15 +148,15 @@ export const BRAND_CONFIG = {
       title: "Applied Artificial Intelligence & Intelligent Systems",
       shortTitle: "Applied AI & Systems",
       badge: "Applied AI & Intelligent Systems",
-      tagline: "Computer Vision, ML Integration & Practical Intelligence",
+      tagline: "Practical ML Integration, Computer Vision & Intelligent Workflows",
       description:
-        "Integrating practical machine intelligence into real-world software—on-device and cloud inference, computer vision models, natural language processing, and intelligent workflow automation.",
+        "Exploring practical artificial intelligence integration for software—evaluating computer vision models, API-driven machine intelligence, and smart workflow automation.",
       focus: [
-        "AI-powered applications and intelligent software features",
-        "Applied machine learning and model integration",
-        "Computer vision, image analysis, and video understanding",
-        "Smart automation pipelines and agent workflows",
-        "Model experimentation, fine-tuning, and edge inference",
+        "Integrating practical AI features into client and internal software",
+        "Machine learning model evaluation and practical integration",
+        "Computer vision and image analysis experimentation",
+        "Intelligent workflow automation and tool evaluation",
+        "Exploring emerging AI capabilities for future software solutions",
       ],
       technologies: [
         "Python",
@@ -166,11 +164,10 @@ export const BRAND_CONFIG = {
         "OpenCV",
         "Hugging Face",
         "Computer Vision Models",
-        "LLM APIs",
-        "ML Toolkits",
+        "LLM Integrations",
       ],
       geometryName: "The Synaptic Crystalline Geode",
-      priority: "Expanding Technology Vector",
+      priority: "Applied Research & Exploration",
     },
     {
       id: "innovation",
@@ -178,27 +175,26 @@ export const BRAND_CONFIG = {
       title: "Software Engineering & Innovation",
       shortTitle: "Software Engineering & R&D",
       badge: "Software Engineering & Innovation",
-      tagline: "Proprietary Architecture, Systems Design & Technical R&D",
+      tagline: "Software Design Foundations, Technical R&D & Internal Tools",
       description:
-        "Conceiving, developing, and commercializing proprietary software products and developer utilities, uniting diverse technologies into unified, scalable platforms.",
+        "Conducting technical experimentation and exploring software foundations, developer utilities, and architectural concepts that inform our long-term engineering direction.",
       focus: [
-        "Proprietary software development and in-house digital products",
-        "System architecture and clean software design practices",
-        "Cross-platform software engineering solutions",
-        "Technical research and development (R&D) experimentation",
-        "Synthesizing multiple technologies into unified products",
+        "Clean software design principles and system architecture",
+        "Technical experimentation and prototyping",
+        "Internal developer utilities and workflow tooling",
+        "Cross-platform software engineering exploration",
+        "Evaluating emerging technologies for future product initiatives",
       ],
       technologies: [
         "Python",
         "TypeScript",
-        "C++",
         "Git & GitHub",
         "Docker",
         "Automated Testing",
-        "System Architecture",
+        "Software Architecture",
       ],
       geometryName: "The Multifaceted Prism Vault",
-      priority: "In-House Products & IP",
+      priority: "Future Technology Direction",
     },
   ],
 } as const;
