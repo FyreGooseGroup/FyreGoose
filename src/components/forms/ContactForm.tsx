@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ArrowUpRight, AlertCircle, RefreshCw } from "lucide-react";
 import { BRAND_CONFIG } from "@/config/brand";
 
@@ -27,6 +27,9 @@ export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  // Anti-bot speed tracking: Record form mount timestamp
+  const [formLoadTime] = useState<number>(() => Date.now());
+  const isSubmittingRef = useRef<boolean>(false);
 
   const validateClient = (): boolean => {
     const errors: Record<string, string> = {};
@@ -58,7 +61,8 @@ export default function ContactForm() {
     // Explicitly prevent default form submission and page refresh
     e.preventDefault();
 
-    if (status === "submitting") {
+    // Prevent duplicate or overlapping submissions
+    if (status === "submitting" || isSubmittingRef.current) {
       return;
     }
 
@@ -66,6 +70,7 @@ export default function ContactForm() {
       return;
     }
 
+    isSubmittingRef.current = true;
     setStatus("submitting");
     setErrorMessage(null);
 
@@ -82,6 +87,7 @@ export default function ContactForm() {
           domain: formData.domain,
           message: formData.message.trim(),
           honeypot: formData.website_check, // Spam trap
+          form_load_time: formLoadTime, // Anti-bot speed verification
         }),
       });
 
@@ -108,6 +114,8 @@ export default function ContactForm() {
           BRAND_CONFIG.contact.email +
           " or reach out via WhatsApp."
       );
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
 
@@ -116,6 +124,7 @@ export default function ContactForm() {
     setStatus("idle");
     setErrorMessage(null);
     setFieldErrors({});
+    isSubmittingRef.current = false;
   };
 
   if (status === "success") {

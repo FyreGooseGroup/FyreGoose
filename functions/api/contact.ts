@@ -1,6 +1,7 @@
 /**
  * Cloudflare Pages Function: /api/contact
  * Handles direct project inquiry submissions via Cloudflare Workers Edge Runtime.
+ * Securely communicates with Resend API using server-side environment variables.
  */
 
 interface Env {
@@ -8,6 +9,9 @@ interface Env {
   CONTACT_EMAIL?: string;
   FROM_EMAIL?: string;
 }
+
+const DEFAULT_FROM = "FyreGoose <inquiries@send.fyregoose.com>";
+const DEFAULT_TO = "contact@fyregoose.com";
 
 const DOMAIN_LABELS: Record<string, string> = {
   mobile: "01 // Mobile Application Engineering",
@@ -18,7 +22,29 @@ const DOMAIN_LABELS: Record<string, string> = {
   ecosystem: "Multi-Domain Ecosystem (Full-Stack)",
 };
 
-const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+const EMAIL_REGEX =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+// In-memory rate limiting per Cloudflare Worker edge isolate
+const rateLimitMap = new Map<string, number[]>();
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const MAX_REQUESTS = 5;
+
+function isRateLimited(ip: string): { limited: boolean; resetSeconds: number } {
+  const now = Date.now();
+  const threshold = now - RATE_LIMIT_WINDOW_MS;
+  const timestamps = (rateLimitMap.get(ip) || []).filter((t) => t > threshold);
+
+  if (timestamps.length >= MAX_REQUESTS) {
+    const oldest = timestamps[0];
+    const resetSeconds = Math.max(1, Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000));
+    return { limited: true, resetSeconds };
+  }
+
+  timestamps.push(now);
+  rateLimitMap.set(ip, timestamps);
+  return { limited: false, resetSeconds: 0 };
+}
 
 function sanitize(str: string): string {
   return str
@@ -29,12 +55,13 @@ function sanitize(str: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function jsonResponse(data: unknown, status = 200): Response {
+function jsonResponse(data: unknown, status = 200, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json",
       "Access-Control-Allow-Origin": "*",
+      ...headers,
     },
   });
 }
@@ -57,6 +84,27 @@ export const onRequestPost = async (context: {
   const { request, env } = context;
 
   try {
+    // 1. IP extraction & Rate limiting
+    const ip =
+      request.headers.get("cf-connecting-ip") ||
+      request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+      "127.0.0.1";
+
+    const { limited, resetSeconds } = isRateLimited(ip);
+    if (limited) {
+      return jsonResponse(
+        {
+          success: false,
+          error: `Rate limit exceeded. Please wait ${resetSeconds} seconds before transmitting another inquiry, or reach out directly to contact@fyregoose.com.`,
+          rateLimited: true,
+          retryAfter: resetSeconds,
+        },
+        429,
+        { "Retry-After": resetSeconds.toString() }
+      );
+    }
+
+    // 2. Body Parsing
     let body: Record<string, unknown> | null = null;
     try {
       body = (await request.json()) as Record<string, unknown>;
@@ -73,8 +121,9 @@ export const onRequestPost = async (context: {
     const domainKey = typeof body?.domain === "string" ? body.domain.trim() : "mobile";
     const message = typeof body?.message === "string" ? body.message.trim() : "";
     const honeypot = typeof body?.honeypot === "string" ? body.honeypot.trim() : "";
+    const formLoadTime = typeof body?.form_load_time === "number" ? body.form_load_time : 0;
 
-    // Honeypot anti-spam
+    // 3. Anti-Spam (Honeypot + Bot speed check)
     if (honeypot.length > 0) {
       return jsonResponse(
         { success: false, error: "Automated submission detected." },
@@ -82,6 +131,14 @@ export const onRequestPost = async (context: {
       );
     }
 
+    if (formLoadTime > 0 && Date.now() - formLoadTime < 1200) {
+      return jsonResponse(
+        { success: false, error: "Automated submission detected (submission speed threshold)." },
+        400
+      );
+    }
+
+    // 4. Field Validation
     const errors: Record<string, string> = {};
 
     if (!name || name.length < 2) {
@@ -117,9 +174,10 @@ export const onRequestPost = async (context: {
       );
     }
 
+    // 5. Secure Server-Side Environment Variables
     const apiKey = env.RESEND_API_KEY;
-    const recipient = env.CONTACT_EMAIL || "contact@fyregoose.com";
-    const fromEmail = env.FROM_EMAIL || "FyreGoose <onboarding@resend.dev>";
+    const recipient = env.CONTACT_EMAIL || DEFAULT_TO;
+    const fromEmail = env.FROM_EMAIL || DEFAULT_FROM;
 
     if (!apiKey) {
       return jsonResponse(
@@ -148,57 +206,61 @@ export const onRequestPost = async (context: {
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Project Inquiry — FyreGoose</title>
 </head>
-<body style="margin:0;padding:24px;background-color:#0b0d10;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f1f2ef;">
-  <div style="max-width:600px;margin:0 auto;background-color:#12161a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">
+<body style="margin:0;padding:24px 12px;background-color:#0b0d10;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f1f2ef;">
+  <div style="max-width:620px;margin:0 auto;background-color:#12161a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;box-shadow:0 12px 48px rgba(0,0,0,0.6);">
     <div style="padding:28px 32px;background-color:#07090c;border-bottom:1px solid rgba(255,255,255,0.08);">
-      <p style="margin:0 0 6px 0;font-size:11px;font-family:monospace;letter-spacing:0.18em;color:#3aafa9;text-transform:uppercase;">
-        FyreGoose &bull; TRANSMISSION DISPATCH
+      <p style="margin:0 0 6px 0;font-size:11px;font-family:monospace;letter-spacing:0.2em;color:#3aafa9;text-transform:uppercase;">
+        FYREGOOSE &bull; TRANSMISSION DISPATCH
       </p>
       <h1 style="margin:0;font-size:22px;font-weight:400;color:#f1f2ef;letter-spacing:-0.02em;">
-        New Project Inquiry — FyreGoose
+        New Project Inquiry
       </h1>
+      <p style="margin:6px 0 0 0;font-size:13px;color:#9da2a8;font-weight:300;">
+        Received via the FyreGoose Contact Portal
+      </p>
     </div>
 
     <div style="padding:32px;">
       <table style="width:100%;border-collapse:collapse;margin-bottom:28px;">
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;width:140px;text-transform:uppercase;">Visitor Name</td>
-          <td style="padding:8px 0;font-size:14px;color:#f1f2ef;font-weight:500;">${safeName}</td>
+          <td style="padding:10px 0;font-size:12px;font-family:monospace;color:#858b91;width:150px;text-transform:uppercase;vertical-align:top;">Visitor Name</td>
+          <td style="padding:10px 0;font-size:15px;color:#f1f2ef;font-weight:500;">${safeName}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Work Email</td>
-          <td style="padding:8px 0;font-size:14px;color:#3aafa9;">
-            <a href="mailto:${safeEmail}" style="color:#3aafa9;text-decoration:none;">${safeEmail}</a>
+          <td style="padding:10px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;vertical-align:top;">Work Email</td>
+          <td style="padding:10px 0;font-size:15px;color:#3aafa9;">
+            <a href="mailto:${safeEmail}" style="color:#3aafa9;text-decoration:none;border-bottom:1px solid rgba(58,175,169,0.4);">${safeEmail}</a>
           </td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Organization / Venture</td>
-          <td style="padding:8px 0;font-size:14px;color:#f1f2ef;">${safeOrg}</td>
+          <td style="padding:10px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;vertical-align:top;">Organization</td>
+          <td style="padding:10px 0;font-size:14px;color:#f1f2ef;">${safeOrg}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Technology Domain</td>
-          <td style="padding:8px 0;font-size:13px;font-family:monospace;color:#f59e0b;">${safeDomain}</td>
+          <td style="padding:10px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;vertical-align:top;">Technology Domain</td>
+          <td style="padding:10px 0;font-size:13px;font-family:monospace;color:#f59e0b;">${safeDomain}</td>
         </tr>
         <tr>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;">Date &amp; Time (UTC)</td>
-          <td style="padding:8px 0;font-size:12px;font-family:monospace;color:#9da2a8;">${safeTime}</td>
+          <td style="padding:10px 0;font-size:12px;font-family:monospace;color:#858b91;text-transform:uppercase;vertical-align:top;">Date &amp; Time (UTC)</td>
+          <td style="padding:10px 0;font-size:12px;font-family:monospace;color:#9da2a8;">${safeTime}</td>
         </tr>
       </table>
 
-      <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;">
+      <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;">
         <p style="margin:0 0 12px 0;font-size:11px;font-family:monospace;letter-spacing:0.18em;color:#858b91;text-transform:uppercase;">
-          COMPLETE INQUIRY DETAILS &amp; TECHNICAL SCOPE
+          PROJECT SCOPE &amp; INQUIRY DETAILS
         </p>
-        <div style="background-color:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;font-size:14px;line-height:1.6;color:#d1d5db;">
+        <div style="background-color:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:22px;font-size:14px;line-height:1.65;color:#e2e8f0;font-weight:300;">
           ${safeMessage}
         </div>
       </div>
 
-      <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#858b91;text-align:center;">
-        <p style="margin:0 0 6px 0;">Reply directly to this email to contact <strong>${safeName}</strong> at <strong>${safeEmail}</strong>.</p>
-        <p style="margin:0;font-family:monospace;font-size:11px;color:#60666d;">FyreGoose &bull; SOFTWARE CRAFT &bull; CONFIDENTIAL TRANSMISSION</p>
+      <div style="margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#858b91;text-align:center;">
+        <p style="margin:0 0 8px 0;color:#cbd5e1;">Reply directly to this email to contact <strong>${safeName}</strong> at <strong>${safeEmail}</strong>.</p>
+        <p style="margin:0;font-family:monospace;font-size:11px;color:#60666d;letter-spacing:0.05em;">FYREGOOSE &bull; SOFTWARE CRAFT &bull; CONFIDENTIAL TRANSMISSION</p>
       </div>
     </div>
   </div>
@@ -208,33 +270,40 @@ export const onRequestPost = async (context: {
 
     const textContent = `
 NEW PROJECT INQUIRY — FyreGoose
+======================================================
 
-Visitor Name: ${name}
-Work Email: ${email}
-Organization / Venture: ${organization || "Not specified"}
+Visitor Name:             ${name}
+Work Email:               ${email}
+Organization / Venture:   ${organization || "Not specified"}
 Primary Technology Domain: ${domainLabel}
-Submission Date & Time (UTC): ${timestamp}
+Submission Date & Time:   ${timestamp} (UTC)
 
---- COMPLETE INQUIRY DETAILS ---
+--- PROJECT SCOPE & INQUIRY DETAILS ---
 
 ${message}
 
----
+======================================================
+Reply directly to this email to respond to ${name} (${email}).
 Delivered via FyreGoose Contact Portal to contact@fyregoose.com.
-Reply-To: ${email}
     `.trim();
 
+    const domainCategory = domainLabel.includes("//")
+      ? domainLabel.split("//")[1].trim()
+      : domainLabel;
+    const emailSubject = `New Project Inquiry: ${name} [${domainCategory}] — FyreGoose`;
+
+    // 6. Transmit via Official Resend REST API
     const resendRes = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        Authorization: `Bearer ${apiKey.trim()}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         from: fromEmail,
         to: [recipient],
         reply_to: email,
-        subject: "New Project Inquiry — FyreGoose",
+        subject: emailSubject,
         html: htmlContent,
         text: textContent,
       }),
@@ -242,12 +311,21 @@ Reply-To: ${email}
 
     if (!resendRes.ok) {
       const errText = await resendRes.text();
+      let errorMessage = "Email delivery provider was unable to dispatch the inquiry.";
+      try {
+        const errorJson = JSON.parse(errText);
+        if (errorJson?.message) {
+          errorMessage = errorJson.message;
+        }
+      } catch {
+        // Fall back to plain text
+      }
+
       return jsonResponse(
         {
           success: false,
-          error:
-            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact@fyregoose.com or via WhatsApp.",
-          providerDetail: errText,
+          error: `Transmission failed: ${errorMessage}. Please reach out directly to contact@fyregoose.com or via WhatsApp.`,
+          providerStatus: resendRes.status,
         },
         502
       );
@@ -257,14 +335,17 @@ Reply-To: ${email}
 
     return jsonResponse({
       success: true,
-      message: "Your inquiry has been successfully transmitted. Thank you for contacting FyreGoose.",
+      message:
+        "Your inquiry has been successfully transmitted. Thank you for contacting FyreGoose.",
       id: data?.id,
     });
-  } catch {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Internal server error";
     return jsonResponse(
       {
         success: false,
         error: "An unexpected server error occurred during transmission.",
+        detail: message,
       },
       500
     );
