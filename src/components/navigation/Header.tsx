@@ -13,19 +13,19 @@ export default function Header() {
       {/* Desktop & Mobile Top Bar */}
       <header className="fixed top-0 left-0 right-0 z-40 w-full backdrop-blur-md bg-[#0b0d10]/85 border-b border-white/[0.04] transition-all duration-300">
         <div className="hamol-container flex h-20 sm:h-24 items-center justify-between">
-          {/* LOGO 1: Official Website Logo (Top-Left, 2D transparent PNG) */}
+          {/* Official Website Logo (Top-Left, 2D transparent PNG) */}
           <Link
             href="/"
             className="flex items-center transition-opacity hover:opacity-85"
-            aria-label="SECOND RAVEN Home"
+            aria-label="FyreGoose Home"
           >
-            <div className="relative h-14 sm:h-16 lg:h-[84px] w-auto flex items-center">
+            <div className="relative h-10 sm:h-12 lg:h-14 w-auto flex items-center">
               <Image
                 src={BRAND_CONFIG.assets.logo}
-                alt="SECOND RAVEN"
-                width={2752}
-                height={1536}
-                className="h-14 sm:h-16 lg:h-[84px] w-auto object-contain"
+                alt="FyreGoose"
+                width={1640}
+                height={664}
+                className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
                 priority
               />
             </div>

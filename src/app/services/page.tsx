@@ -5,9 +5,9 @@ import Footer from "@/components/navigation/Footer";
 import { BRAND_CONFIG } from "@/config/brand";
 
 export const metadata = {
-  title: `Services & Technology Domains — ${BRAND_CONFIG.name}`,
+  title: "Services & Technology Domains",
   description:
-    "Second Raven's interconnected software engineering capabilities: Mobile Application Development, Web Applications, Backend & Cloud Systems, Applied AI, and Proprietary Products.",
+    "FyreGoose's interconnected software engineering capabilities: Mobile Application Development, Web Applications, Backend & Cloud Systems, Applied AI, and Proprietary Products.",
 };
 
 const DOMAIN_ACCENTS: Record<string, string> = {
@@ -36,7 +36,7 @@ export default function ServicesPage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              SECOND RAVEN approaches software development through interconnected disciplines. Led by our core commercial focus in mobile application engineering, our capabilities span modern web platforms, reliable backend services, applied machine intelligence, and technical experimentation.
+              FyreGoose approaches software development through interconnected disciplines. Led by our core commercial focus in mobile application engineering, our capabilities span modern web platforms, reliable backend services, applied machine intelligence, and technical experimentation.
             </p>
 
             <div className="pt-2">

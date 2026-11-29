@@ -135,9 +135,9 @@ export default function TechnologySelector() {
               boxShadow: `0 0 10px ${active.accentColor}`,
             }}
           />
-          <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#9da2a8]">
-            SECOND RAVEN <span className="hidden sm:inline">{" // "}</span>
-            <span style={{ color: active.accentColor }} className="font-semibold">
+          <span className="font-mono text-[11px] tracking-[0.22em] text-[#9da2a8]">
+            <span>FyreGoose</span> <span className="hidden sm:inline">{" // "}</span>
+            <span style={{ color: active.accentColor }} className="font-semibold uppercase">
               {active.shortLabel}
             </span>
           </span>

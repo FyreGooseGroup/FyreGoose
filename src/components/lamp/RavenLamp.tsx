@@ -86,7 +86,7 @@ export const LAMP_DOMAINS: LampDomain[] = [
   },
 ];
 
-export default function RavenLamp() {
+export default function FyreGooseLamp() {
   const [lampOn, setLampOn] = useState<boolean>(false);
   const [activeDomainIndex, setActiveDomainIndex] = useState<number>(0);
   const [pullY, setPullY] = useState<number>(0);
@@ -253,7 +253,7 @@ export default function RavenLamp() {
             }}
           />
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#9da2a8]">
-            THE RAVEN LAMP <span className="hidden sm:inline">{" // "}</span>
+            THE FyreGoose LAMP <span className="hidden sm:inline">{" // "}</span>
             <span style={{ color: lampOn ? currentDomain.accentHex : "#858b91" }}>
               {lampOn ? currentDomain.title.toUpperCase() : "STANDBY"}
             </span>
@@ -738,7 +738,7 @@ export default function RavenLamp() {
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef] tracking-tight">
-                Illuminating Second Raven&apos;s Engineering Ecosystem.
+                Illuminating FyreGoose&apos;s Engineering Ecosystem.
               </h3>
 
               <p className="text-sm text-[#9da2a8] font-light leading-relaxed">

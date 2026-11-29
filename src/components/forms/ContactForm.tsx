@@ -128,7 +128,7 @@ export default function ContactForm() {
           Inquiry Transmitted
         </h3>
         <p className="text-base text-[#f1f2ef] max-w-md mx-auto leading-relaxed font-light">
-          Your inquiry has been successfully transmitted. Thank you for contacting SECOND RAVEN.
+          Your inquiry has been successfully transmitted. Thank you for contacting FyreGoose.
         </p>
         <p className="text-xs text-[#858b91] font-mono">
           DISPATCH CONFIRMED &bull; {BRAND_CONFIG.contact.email}

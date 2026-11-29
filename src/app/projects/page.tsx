@@ -5,9 +5,9 @@ import Footer from "@/components/navigation/Footer";
 import { BRAND_CONFIG } from "@/config/brand";
 
 export const metadata = {
-  title: `Projects & Portfolio — ${BRAND_CONFIG.name}`,
+  title: "Projects & Portfolio",
   description:
-    "Client engineering work, architectural prototypes, and software craft from SECOND RAVEN across mobile, web, backend, and applied AI.",
+    "Client engineering work, architectural prototypes, and software craft from FyreGoose across mobile, web, backend, and applied AI.",
 };
 
 const PROTOTYPES = [
@@ -62,7 +62,7 @@ const PROTOTYPES = [
     domain: "Web Application Development",
     accent: "#38bdf8",
     description:
-      "The responsive, component-driven web architecture powering the SECOND RAVEN web presence. Built with modern React and Next.js standards, modular typography, and accessible UI engineering.",
+      "The responsive, component-driven web architecture powering the FyreGoose web presence. Built with modern React and Next.js standards, modular typography, and accessible UI engineering.",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     status: "Production Implementation",
   },

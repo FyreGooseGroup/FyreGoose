@@ -1,31 +1,31 @@
 /**
- * SECOND RAVEN - Brand Identity, Positioning & Technology Ecosystem
+ * FyreGoose - Brand Identity, Positioning & Technology Ecosystem
  */
 
 export const BRAND_CONFIG = {
-  name: "SECOND RAVEN",
-  shortName: "SECOND RAVEN",
+  name: "FyreGoose",
+  shortName: "FyreGoose",
   year: 2026,
-  tagline: "Software Engineering & Technology",
+  tagline: "Software Engineering & Intelligent Technology",
   positioning:
-    "SECOND RAVEN is an independent software development brand. We architect, design, and build modern digital systems across mobile applications, web platforms, backend services, and intelligent software integrations.",
+    "FyreGoose is an innovative technology enterprise combining creativity, software engineering, and artificial intelligence to build modern digital products, mobile applications, web platforms, backend systems, and intelligent solutions with international ambition.",
   description:
-    "SECOND RAVEN is an independent software development brand. Modern mobile application engineering, web platforms, backend systems, applied AI, and software engineering.",
+    "FyreGoose is an innovative technology enterprise combining creativity and artificial intelligence to engineer modern software solutions, mobile applications, web platforms, and intelligent systems.",
 
   // Contact Channels (Official Direct Communications)
   contact: {
-    email: "contact.secondraven@gmail.com",
+    email: "contact.fyregoose@gmail.com",
     whatsappUrl: "https://wa.me/94713078434",
     // Important: Phone number is not displayed as text anywhere on the website per brand guidelines
   },
 
   // Official Logo Assets
   assets: {
-    // LOGO 1: Official Website Logo (Header top-left, 2D transparent PNG)
-    logo: "/logothe.png",
-    // LOGO 2: Central 3D Logo Artifact (Isolated bird silhouette)
-    artifact: "/17955206logo olny04914.png",
-    // Favicon & Browser Tab Icons
+    // Official Website Logo (Header top-left, 2D transparent PNG)
+    logo: "/FyreGooselogopng.png",
+    // Central Logo Artifact
+    artifact: "/FyreGooselogopng.png",
+    // Favicon & Browser Tab Icons (strictly square)
     favicon: "/favicon.png",
     faviconIco: "/favicon.ico",
   },

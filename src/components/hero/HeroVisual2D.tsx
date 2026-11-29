@@ -67,15 +67,15 @@ export default function HeroVisual() {
         <line x1="555" y1="300" x2="580" y2="300" stroke="#e7ecf5" strokeOpacity="0.25" />
       </svg>
 
-      {/* 4. Central Second Raven Emblem (Logo 2 2D Graphic) */}
+      {/* 4. Central FyreGoose Emblem */}
       <div className="relative z-20 flex flex-col items-center justify-center">
         {/* Subtle Ambient Backing Disc */}
-        <div className="absolute h-44 w-44 rounded-full bg-[#12171a]/90 border border-white/[0.12] backdrop-blur-md shadow-[0_0_60px_rgba(94,242,214,0.15)] -z-10" />
+        <div className="absolute h-32 w-56 sm:h-36 sm:w-64 rounded-3xl bg-[#12171a]/90 border border-white/[0.12] backdrop-blur-md shadow-[0_0_60px_rgba(94,242,214,0.15)] -z-10" />
 
-        <div className="relative h-28 w-28 sm:h-36 sm:w-36 transition-transform duration-500 hover:scale-105">
+        <div className="relative h-20 w-44 sm:h-24 sm:w-56 transition-transform duration-500 hover:scale-105">
           <Image
             src={BRAND_CONFIG.assets.artifact}
-            alt="Second Raven"
+            alt="FyreGoose"
             fill
             className="object-contain filter drop-shadow-[0_4px_24px_rgba(255,255,255,0.25)]"
             priority
@@ -83,7 +83,7 @@ export default function HeroVisual() {
         </div>
 
         <p className="hud-mono-label !text-[10px] text-[#9da2a8] mt-4 tracking-[0.25em]">
-          SECOND RAVEN &bull; ENGINEERING NEXUS
+          FyreGoose &bull; ENGINEERING NEXUS
         </p>
       </div>
 

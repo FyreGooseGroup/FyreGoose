@@ -18,10 +18,14 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${BRAND_CONFIG.name} — ${BRAND_CONFIG.tagline}`,
+  metadataBase: new URL("https://fyregoose.com"),
+  title: {
+    default: `${BRAND_CONFIG.name} — ${BRAND_CONFIG.tagline}`,
+    template: `%s — ${BRAND_CONFIG.name}`,
+  },
   description: BRAND_CONFIG.description,
   keywords: [
-    "SECOND RAVEN",
+    "FyreGoose",
     "Software Engineering",
     "Mobile Application Development",
     "Web Application Development",
@@ -32,6 +36,28 @@ export const metadata: Metadata = {
     "Cloud Architecture",
   ],
   authors: [{ name: BRAND_CONFIG.name }],
+  openGraph: {
+    title: `${BRAND_CONFIG.name} — ${BRAND_CONFIG.tagline}`,
+    description: BRAND_CONFIG.description,
+    url: "https://fyregoose.com",
+    siteName: BRAND_CONFIG.name,
+    images: [
+      {
+        url: "/FyreGooselogopng.png",
+        width: 1640,
+        height: 664,
+        alt: BRAND_CONFIG.name,
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND_CONFIG.name} — ${BRAND_CONFIG.tagline}`,
+    description: BRAND_CONFIG.description,
+    images: ["/FyreGooselogopng.png"],
+  },
   icons: {
     icon: [
       { url: "/favicon.png", type: "image/png" },

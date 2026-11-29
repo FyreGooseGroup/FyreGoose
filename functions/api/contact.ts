@@ -118,15 +118,15 @@ export const onRequestPost = async (context: {
     }
 
     const apiKey = env.RESEND_API_KEY;
-    const recipient = env.CONTACT_EMAIL || "contact.secondraven@gmail.com";
-    const fromEmail = env.FROM_EMAIL || "Second Raven <onboarding@resend.dev>";
+    const recipient = env.CONTACT_EMAIL || "contact.fyregoose@gmail.com";
+    const fromEmail = env.FROM_EMAIL || "FyreGoose <onboarding@resend.dev>";
 
     if (!apiKey) {
       return jsonResponse(
         {
           success: false,
           error:
-            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.secondraven@gmail.com or via WhatsApp.",
+            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.fyregoose@gmail.com or via WhatsApp.",
           unconfigured: true,
         },
         503
@@ -148,16 +148,16 @@ export const onRequestPost = async (context: {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>New Project Inquiry — SECOND RAVEN</title>
+  <title>New Project Inquiry — FyreGoose</title>
 </head>
 <body style="margin:0;padding:24px;background-color:#0b0d10;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f1f2ef;">
   <div style="max-width:600px;margin:0 auto;background-color:#12161a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">
     <div style="padding:28px 32px;background-color:#07090c;border-bottom:1px solid rgba(255,255,255,0.08);">
       <p style="margin:0 0 6px 0;font-size:11px;font-family:monospace;letter-spacing:0.18em;color:#3aafa9;text-transform:uppercase;">
-        SECOND RAVEN &bull; TRANSMISSION DISPATCH
+        FyreGoose &bull; TRANSMISSION DISPATCH
       </p>
       <h1 style="margin:0;font-size:22px;font-weight:400;color:#f1f2ef;letter-spacing:-0.02em;">
-        New Project Inquiry — SECOND RAVEN
+        New Project Inquiry — FyreGoose
       </h1>
     </div>
 
@@ -198,7 +198,7 @@ export const onRequestPost = async (context: {
 
       <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#858b91;text-align:center;">
         <p style="margin:0 0 6px 0;">Reply directly to this email to contact <strong>${safeName}</strong> at <strong>${safeEmail}</strong>.</p>
-        <p style="margin:0;font-family:monospace;font-size:11px;color:#60666d;">SECOND RAVEN &bull; SOFTWARE CRAFT &bull; CONFIDENTIAL TRANSMISSION</p>
+        <p style="margin:0;font-family:monospace;font-size:11px;color:#60666d;">FyreGoose &bull; SOFTWARE CRAFT &bull; CONFIDENTIAL TRANSMISSION</p>
       </div>
     </div>
   </div>
@@ -207,7 +207,7 @@ export const onRequestPost = async (context: {
     `.trim();
 
     const textContent = `
-NEW PROJECT INQUIRY — SECOND RAVEN
+NEW PROJECT INQUIRY — FyreGoose
 
 Visitor Name: ${name}
 Work Email: ${email}
@@ -220,7 +220,7 @@ Submission Date & Time (UTC): ${timestamp}
 ${message}
 
 ---
-Delivered via SECOND RAVEN Contact Portal to contact.secondraven@gmail.com.
+Delivered via FyreGoose Contact Portal to contact.fyregoose@gmail.com.
 Reply-To: ${email}
     `.trim();
 
@@ -234,7 +234,7 @@ Reply-To: ${email}
         from: fromEmail,
         to: [recipient],
         reply_to: email,
-        subject: "New Project Inquiry — SECOND RAVEN",
+        subject: "New Project Inquiry — FyreGoose",
         html: htmlContent,
         text: textContent,
       }),
@@ -246,7 +246,7 @@ Reply-To: ${email}
         {
           success: false,
           error:
-            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.secondraven@gmail.com or via WhatsApp.",
+            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.fyregoose@gmail.com or via WhatsApp.",
           providerDetail: errText,
         },
         502
@@ -257,7 +257,7 @@ Reply-To: ${email}
 
     return jsonResponse({
       success: true,
-      message: "Your inquiry has been successfully transmitted. Thank you for contacting SECOND RAVEN.",
+      message: "Your inquiry has been successfully transmitted. Thank you for contacting FyreGoose.",
       id: data?.id,
     });
   } catch {

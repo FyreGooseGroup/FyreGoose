@@ -39,9 +39,9 @@ export default function Footer() {
             <Link href="/" className="inline-block">
               <Image
                 src={BRAND_CONFIG.assets.logo}
-                alt="SECOND RAVEN"
-                width={160}
-                height={36}
+                alt="FyreGoose"
+                width={1640}
+                height={664}
                 className="h-8 w-auto object-contain opacity-95"
               />
             </Link>
@@ -116,7 +116,7 @@ export default function Footer() {
             &copy; {BRAND_CONFIG.year} {BRAND_CONFIG.name}. All rights reserved.
           </p>
           <p className="text-right font-mono text-[11px] tracking-wider text-[#60666d]">
-            SECOND RAVEN &bull; SOFTWARE ENGINEERING &bull; CRAFT & PRECISION
+            FyreGoose &bull; SOFTWARE ENGINEERING &bull; CRAFT &amp; PRECISION
           </p>
         </div>
       </div>

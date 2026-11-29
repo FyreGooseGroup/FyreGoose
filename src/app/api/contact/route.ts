@@ -45,18 +45,18 @@ export async function POST(request: Request) {
     const timestamp = new Date().toUTCString();
 
     const apiKey = process.env.RESEND_API_KEY;
-    const recipient = process.env.CONTACT_EMAIL || "contact.secondraven@gmail.com";
-    const fromEmail = process.env.FROM_EMAIL || "Second Raven <onboarding@resend.dev>";
+    const recipient = process.env.CONTACT_EMAIL || "contact.fyregoose@gmail.com";
+    const fromEmail = process.env.FROM_EMAIL || "FyreGoose <onboarding@resend.dev>";
 
     if (!apiKey) {
       console.warn(
-        "[Second Raven /api/contact] RESEND_API_KEY environment variable is not configured."
+        "[FyreGoose /api/contact] RESEND_API_KEY environment variable is not configured."
       );
       return NextResponse.json(
         {
           success: false,
           error:
-            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.secondraven@gmail.com or via WhatsApp.",
+            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.fyregoose@gmail.com or via WhatsApp.",
           unconfigured: true,
         },
         { status: 503 }
@@ -76,7 +76,7 @@ export async function POST(request: Request) {
         from: fromEmail,
         to: [recipient],
         reply_to: sanitized.email,
-        subject: "New Project Inquiry — SECOND RAVEN",
+        subject: "New Project Inquiry — FyreGoose",
         html: htmlContent,
         text: textContent,
       }),
@@ -85,14 +85,14 @@ export async function POST(request: Request) {
     if (!resendResponse.ok) {
       const errorText = await resendResponse.text();
       console.error(
-        `[Second Raven /api/contact] Resend API error (${resendResponse.status}):`,
+        `[FyreGoose /api/contact] Resend API error (${resendResponse.status}):`,
         errorText
       );
       return NextResponse.json(
         {
           success: false,
           error:
-            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.secondraven@gmail.com or via WhatsApp.",
+            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.fyregoose@gmail.com or via WhatsApp.",
         },
         { status: 502 }
       );
@@ -102,12 +102,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "Your inquiry has been successfully transmitted. Thank you for contacting SECOND RAVEN.",
+      message: "Your inquiry has been successfully transmitted. Thank you for contacting FyreGoose.",
       id: resendData.id,
     });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Internal server error";
-    console.error("[Second Raven /api/contact] Unhandled exception:", message);
+    console.error("[FyreGoose /api/contact] Unhandled exception:", message);
     return NextResponse.json(
       {
         success: false,

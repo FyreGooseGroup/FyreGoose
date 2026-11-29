@@ -5,9 +5,9 @@ import Footer from "@/components/navigation/Footer";
 import { BRAND_CONFIG } from "@/config/brand";
 
 export const metadata = {
-  title: `About — ${BRAND_CONFIG.name}`,
+  title: "About",
   description:
-    "SECOND RAVEN is an independent software development brand building focused digital products and dependable software solutions across mobile, web, backend, and applied AI.",
+    "FyreGoose is an innovative technology enterprise combining creativity, software engineering, and artificial intelligence to build modern digital products and intelligent software solutions.",
 };
 
 const PHILOSOPHY_PRINCIPLES = [
@@ -58,7 +58,7 @@ export default function AboutPage() {
         <section className="py-20 sm:py-28 border-b border-white/[0.08]">
           <div className="hamol-container max-w-4xl space-y-6">
             <p className="hamol-eyebrow text-[#3aafa9]">
-              ABOUT SECOND RAVEN &bull; 03
+              ABOUT FyreGoose &bull; 03
             </p>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#f1f2ef] leading-[1.06]">
@@ -66,7 +66,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-lg sm:text-xl text-[#9da2a8] leading-relaxed font-light">
-              SECOND RAVEN is an independent technology and software development brand. We build focused digital products and intelligent software solutions spanning mobile application engineering, modern web applications, backend services, and applied artificial intelligence.
+              FyreGoose is an innovative technology enterprise built around creativity, software engineering, and artificial intelligence. We design and build modern digital products, mobile applications, web platforms, and intelligent software systems with international ambition.
             </p>
 
             <p className="text-base text-[#858b91] leading-relaxed font-light max-w-3xl">
@@ -91,11 +91,11 @@ export default function AboutPage() {
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef] leading-snug">
-                    &ldquo;To combine creativity and AI to build innovative solutions that help businesses, governments, and consumers succeed.&rdquo;
+                    &ldquo;To combine creativity, AI, and modern technologies to develop useful, innovative software and solutions.&rdquo;
                   </h2>
                 </div>
                 <p className="text-sm text-[#9da2a8] leading-relaxed font-light pt-4 border-t border-white/[0.08]">
-                  We believe software engineering is most impactful when technical rigor meets creative problem-solving. By thoughtfully applying modern software practices and artificial intelligence, we create tools that simplify operations, unlock productivity, and help our partners succeed.
+                  We believe technology has the greatest impact when technical rigor meets creative problem-solving. By combining creativity, artificial intelligence, and modern engineering practices, we develop solutions that deliver real-world capability and enduring value.
                 </p>
               </div>
 
@@ -111,11 +111,11 @@ export default function AboutPage() {
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef] leading-snug">
-                    &ldquo;To shape a future where technology advances humanity, not replaces it.&rdquo;
+                    &ldquo;To build an internationally relevant technology enterprise creating innovative products, software, intelligent systems, and future technologies.&rdquo;
                   </h2>
                 </div>
                 <p className="text-sm text-[#9da2a8] leading-relaxed font-light pt-4 border-t border-white/[0.08]">
-                  We believe technological advancement should strengthen humanity rather than diminish it. Our vision is to build software that helps people become more capable, connected, creative, and compassionate while preserving human values, empathy, and emotional connection.
+                  Our long-term ambition is to develop into a globally recognized technology enterprise that creates intelligent digital platforms, pioneering software products, and transformative technologies that advance human potential.
                 </p>
               </div>
             </div>
@@ -136,7 +136,7 @@ export default function AboutPage() {
                     Our Engineering Philosophy
                   </h2>
                   <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
-                    At SECOND RAVEN, software development is an intentional craft. We avoid buzzwords and overly complex architectures in favor of clear, robust, and verifiable solutions.
+                    At FyreGoose, software development is an intentional craft. We avoid buzzwords and overly complex architectures in favor of clear, robust, and verifiable solutions.
                   </p>
                   <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
                     Every project we undertake is guided by five foundational principles that ensure technical integrity, performance, and long-term utility.
@@ -204,7 +204,7 @@ export default function AboutPage() {
             <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6">
               <div className="space-y-4 text-base text-[#9da2a8] leading-relaxed font-light">
                 <p>
-                  SECOND RAVEN was founded by Janith Perera, driven by a passion for software engineering, creative problem-solving, and intelligent technology. He leads the engineering direction and product development with a focus on building meaningful software and exploring new technological possibilities.
+                  FyreGoose was founded by Janith Perera, driven by a passion for software engineering, creative problem-solving, and intelligent technology. He leads the engineering direction and product development with a focus on building meaningful software and exploring new technological possibilities.
                 </p>
               </div>
 
@@ -267,7 +267,7 @@ export default function AboutPage() {
               <div className="p-5 rounded-xl border border-white/[0.08] bg-white/[0.02] flex items-start gap-4">
                 <div className="h-2 w-2 rounded-full bg-[#a78bfa] mt-1.5 shrink-0" />
                 <p className="text-xs text-[#858b91] leading-relaxed">
-                  <span className="text-[#f1f2ef] font-medium">Transparency note:</span> Vibrato Foundation is a planned future initiative and is not currently operational. Formal programs, educational support, and initiatives will be introduced as SECOND RAVEN reaches future development milestones.
+                  <span className="text-[#f1f2ef] font-medium">Transparency note:</span> Vibrato Foundation is a planned future initiative and is not currently operational. Formal programs, educational support, and initiatives will be introduced as FyreGoose reaches future development milestones.
                 </p>
               </div>
             </div>
@@ -294,7 +294,7 @@ export default function AboutPage() {
             <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6">
               <div className="space-y-4 text-base text-[#9da2a8] leading-relaxed font-light">
                 <p>
-                  SECOND RAVEN follows a measured, realistic development path. Our immediate focus centers on specialized mobile application engineering and dependable client software delivery.
+                  FyreGoose follows a measured, realistic development path. Our immediate focus centers on specialized mobile application engineering and dependable client software delivery.
                 </p>
                 <p>
                   As our engineering capabilities grow, we intend to integrate practical machine learning solutions, develop internal developer tooling, and explore proprietary software concepts that solve meaningful challenges.
@@ -326,7 +326,7 @@ export default function AboutPage() {
         <section className="py-24 bg-[#0b0e11]">
           <div className="hamol-container text-center max-w-xl mx-auto space-y-6">
             <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
-              Work with SECOND RAVEN
+              Work with FyreGoose
             </h2>
             <p className="text-sm sm:text-base text-[#9da2a8] font-light">
               We are currently accepting new client engineering projects and technical collaborations.

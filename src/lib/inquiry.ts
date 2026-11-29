@@ -1,5 +1,5 @@
 /**
- * Second Raven - Inquiry Validation, Templating & Email Dispatch
+ * FyreGoose - Inquiry Validation, Templating & Email Dispatch
  */
 
 export interface InquiryPayload {
@@ -124,16 +124,16 @@ export function buildInquiryHtml(data: {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>New Project Inquiry — SECOND RAVEN</title>
+  <title>New Project Inquiry — FyreGoose</title>
 </head>
 <body style="margin:0;padding:24px;background-color:#0b0d10;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f1f2ef;">
   <div style="max-width:600px;margin:0 auto;background-color:#12161a;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden;">
     <div style="padding:28px 32px;background-color:#07090c;border-bottom:1px solid rgba(255,255,255,0.08);">
       <p style="margin:0 0 6px 0;font-size:11px;font-family:monospace;letter-spacing:0.18em;color:#3aafa9;text-transform:uppercase;">
-        SECOND RAVEN &bull; TRANSMISSION DISPATCH
+        FyreGoose &bull; TRANSMISSION DISPATCH
       </p>
       <h1 style="margin:0;font-size:22px;font-weight:400;color:#f1f2ef;letter-spacing:-0.02em;">
-        New Project Inquiry — SECOND RAVEN
+        New Project Inquiry — FyreGoose
       </h1>
     </div>
 
@@ -174,7 +174,7 @@ export function buildInquiryHtml(data: {
 
       <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#858b91;text-align:center;">
         <p style="margin:0 0 6px 0;">Reply directly to this email to contact <strong>${safeName}</strong> at <strong>${safeEmail}</strong>.</p>
-        <p style="margin:0;font-family:monospace;font-size:11px;color:#60666d;">SECOND RAVEN &bull; SOFTWARE CRAFT &bull; CONFIDENTIAL TRANSMISSION</p>
+        <p style="margin:0;font-family:monospace;font-size:11px;color:#60666d;">FyreGoose &bull; SOFTWARE CRAFT &bull; CONFIDENTIAL TRANSMISSION</p>
       </div>
     </div>
   </div>
@@ -192,7 +192,7 @@ export function buildInquiryText(data: {
   timestamp: string;
 }): string {
   return `
-NEW PROJECT INQUIRY — SECOND RAVEN
+NEW PROJECT INQUIRY — FyreGoose
 
 Visitor Name: ${data.name}
 Work Email: ${data.email}
@@ -205,7 +205,7 @@ Submission Date & Time (UTC): ${data.timestamp}
 ${data.message}
 
 ---
-Delivered via SECOND RAVEN Contact Portal to contact.secondraven@gmail.com.
+Delivered via FyreGoose Contact Portal to contact.fyregoose@gmail.com.
 Reply-To: ${data.email}
   `.trim();
 }

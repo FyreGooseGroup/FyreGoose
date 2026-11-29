@@ -79,7 +79,7 @@ export default function Home() {
               </div>
               <div className="md:col-span-7">
                 <p className="text-sm sm:text-base text-[#9da2a8] leading-relaxed font-light">
-                  SECOND RAVEN works across interconnected technology disciplines. Our primary commercial focus is mobile application development, supported by modern web engineering capabilities. Backend systems, applied artificial intelligence, and software research represent ongoing development areas and our long-term engineering direction.
+                  FyreGoose works across interconnected technology disciplines. Our primary commercial focus is mobile application development, supported by modern web engineering capabilities. Backend systems, applied artificial intelligence, and software research represent ongoing development areas and our long-term engineering direction.
                 </p>
               </div>
             </div>
