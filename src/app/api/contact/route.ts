@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const timestamp = new Date().toUTCString();
 
     const apiKey = process.env.RESEND_API_KEY;
-    const recipient = process.env.CONTACT_EMAIL || "contact.fyregoose@gmail.com";
+    const recipient = process.env.CONTACT_EMAIL || "contact@fyregoose.com";
     const fromEmail = process.env.FROM_EMAIL || "FyreGoose <onboarding@resend.dev>";
 
     if (!apiKey) {
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
         {
           success: false,
           error:
-            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.fyregoose@gmail.com or via WhatsApp.",
+            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact@fyregoose.com or via WhatsApp.",
           unconfigured: true,
         },
         { status: 503 }
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
         {
           success: false,
           error:
-            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.fyregoose@gmail.com or via WhatsApp.",
+            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact@fyregoose.com or via WhatsApp.",
         },
         { status: 502 }
       );

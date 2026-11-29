@@ -14,7 +14,8 @@ export const BRAND_CONFIG = {
 
   // Contact Channels (Official Direct Communications)
   contact: {
-    email: "contact.fyregoose@gmail.com",
+    email: "contact@fyregoose.com",
+    helloEmail: "hello@fyregoose.com",
     whatsappUrl: "https://wa.me/94713078434",
     // Important: Phone number is not displayed as text anywhere on the website per brand guidelines
   },

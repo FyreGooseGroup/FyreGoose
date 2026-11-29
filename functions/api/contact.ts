@@ -118,7 +118,7 @@ export const onRequestPost = async (context: {
     }
 
     const apiKey = env.RESEND_API_KEY;
-    const recipient = env.CONTACT_EMAIL || "contact.fyregoose@gmail.com";
+    const recipient = env.CONTACT_EMAIL || "contact@fyregoose.com";
     const fromEmail = env.FROM_EMAIL || "FyreGoose <onboarding@resend.dev>";
 
     if (!apiKey) {
@@ -126,7 +126,7 @@ export const onRequestPost = async (context: {
         {
           success: false,
           error:
-            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact.fyregoose@gmail.com or via WhatsApp.",
+            "The direct transmission service is currently awaiting email provider configuration (RESEND_API_KEY). Please send your inquiry directly to contact@fyregoose.com or via WhatsApp.",
           unconfigured: true,
         },
         503
@@ -220,7 +220,7 @@ Submission Date & Time (UTC): ${timestamp}
 ${message}
 
 ---
-Delivered via FyreGoose Contact Portal to contact.fyregoose@gmail.com.
+Delivered via FyreGoose Contact Portal to contact@fyregoose.com.
 Reply-To: ${email}
     `.trim();
 
@@ -246,7 +246,7 @@ Reply-To: ${email}
         {
           success: false,
           error:
-            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact.fyregoose@gmail.com or via WhatsApp.",
+            "Email delivery provider was unable to dispatch the inquiry. Please reach out directly to contact@fyregoose.com or via WhatsApp.",
           providerDetail: errText,
         },
         502

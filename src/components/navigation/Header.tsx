@@ -19,13 +19,13 @@ export default function Header() {
             className="flex items-center transition-opacity hover:opacity-85"
             aria-label="FyreGoose Home"
           >
-            <div className="relative h-10 sm:h-12 lg:h-14 w-auto flex items-center">
+            <div className="relative h-12 sm:h-16 lg:h-[70px] w-auto flex items-center">
               <Image
                 src={BRAND_CONFIG.assets.logo}
                 alt="FyreGoose"
                 width={1640}
                 height={664}
-                className="h-10 sm:h-12 lg:h-14 w-auto object-contain"
+                className="h-12 sm:h-16 lg:h-[70px] w-auto object-contain"
                 priority
               />
             </div>

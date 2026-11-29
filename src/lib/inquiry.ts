@@ -205,7 +205,7 @@ Submission Date & Time (UTC): ${data.timestamp}
 ${data.message}
 
 ---
-Delivered via FyreGoose Contact Portal to contact.fyregoose@gmail.com.
+Delivered via FyreGoose Contact Portal to contact@fyregoose.com.
 Reply-To: ${data.email}
   `.trim();
 }

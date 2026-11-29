@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
-import { BRAND_CONFIG } from "@/config/brand";
 
 export const metadata = {
   title: "Projects & Portfolio",

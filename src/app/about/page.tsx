@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight, Compass, Target, Code, ShieldCheck, Sparkles, HeartHandshake } from "lucide-react";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
-import { BRAND_CONFIG } from "@/config/brand";
 
 export const metadata = {
   title: "About",
@@ -208,23 +207,17 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="pt-6 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-1">
-                  <p className="text-xs font-mono text-[#858b91]">FOUNDER</p>
-                  <p className="text-sm font-medium text-[#f1f2ef]">
+                  <p className="text-xs font-mono text-[#858b91]">NAME</p>
+                  <p className="text-base font-medium text-[#f1f2ef]">
                     Janith Perera
                   </p>
                 </div>
                 <div className="space-y-1">
                   <p className="text-xs font-mono text-[#858b91]">ROLE</p>
-                  <p className="text-sm font-medium text-[#f1f2ef]">
-                    Founder &amp; AI/ML Software Engineer
-                  </p>
-                </div>
-                <div className="space-y-1">
-                  <p className="text-xs font-mono text-[#858b91]">BACKGROUND</p>
-                  <p className="text-sm font-medium text-[#f1f2ef]">
-                    BSc (Hons) in Computer Science
+                  <p className="text-base font-medium text-[#f1f2ef]">
+                    Founder &amp; CEO
                   </p>
                 </div>
               </div>
@@ -283,7 +276,7 @@ export default function AboutPage() {
                   DEVELOPMENT PATH
                 </span>
                 <span className="text-[11px] font-mono text-[#9da2a8] px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08]">
-                  ENGINEERING ROADMAP
+                  DEVELOPMENT DIRECTION
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
@@ -292,32 +285,9 @@ export default function AboutPage() {
             </div>
 
             <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6">
-              <div className="space-y-4 text-base text-[#9da2a8] leading-relaxed font-light">
-                <p>
-                  FyreGoose follows a measured, realistic development path. Our immediate focus centers on specialized mobile application engineering and dependable client software delivery.
-                </p>
-                <p>
-                  As our engineering capabilities grow, we intend to integrate practical machine learning solutions, develop internal developer tooling, and explore proprietary software concepts that solve meaningful challenges.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/[0.08]">
-                <div className="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02] space-y-1.5">
-                  <span className="text-xs font-mono text-[#34d399]">PHASE 01</span>
-                  <p className="text-sm font-medium text-[#f1f2ef]">Engineering Foundations</p>
-                  <p className="text-xs text-[#858b91] font-light">Focused client engineering, mobile development excellence, and reliable software craft.</p>
-                </div>
-                <div className="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02] space-y-1.5">
-                  <span className="text-xs font-mono text-[#38bdf8]">PHASE 02</span>
-                  <p className="text-sm font-medium text-[#f1f2ef]">Intelligent Systems</p>
-                  <p className="text-xs text-[#858b91] font-light">Practical AI integrations, dependable backend services, and internal tooling.</p>
-                </div>
-                <div className="p-4 rounded-xl border border-white/[0.06] bg-white/[0.02] space-y-1.5">
-                  <span className="text-xs font-mono text-[#a78bfa]">PHASE 03</span>
-                  <p className="text-sm font-medium text-[#f1f2ef]">Future Direction</p>
-                  <p className="text-xs text-[#858b91] font-light">Proprietary software solutions and social impact through the Vibrato Foundation.</p>
-                </div>
-              </div>
+              <p className="text-base sm:text-lg text-[#9da2a8] leading-relaxed font-light">
+                FyreGoose follows a focused, long-term development path centered on purposeful growth. We aim to advance our capabilities through the execution of meaningful software projects, continuous engineering improvement, disciplined exploration of emerging technologies, and the creation of original products and innovative solutions that deliver lasting value.
+              </p>
             </div>
           </div>
         </section>
