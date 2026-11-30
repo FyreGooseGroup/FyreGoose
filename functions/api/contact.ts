@@ -68,17 +68,17 @@ function cleanSecret(val: string): string {
 
 function resolveSecret(env: unknown, key: string): string | undefined {
   if (!key) return undefined;
-  const upperKey = key.toUpperCase();
-  const lowerKey = key.toLowerCase();
+  const upperKey = key.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toUpperCase();
+  const lowerKey = upperKey.toLowerCase();
 
   // 1. Check direct env object passed by Cloudflare Pages context.env
   if (env && typeof env === "object") {
     const envRecord = env as Record<string, unknown>;
-    if (typeof envRecord[key] === "string" && envRecord[key]?.trim()) {
+    if (typeof envRecord[key] === "string" && (envRecord[key] as string).trim()) {
       return cleanSecret(envRecord[key] as string);
     }
     for (const [k, v] of Object.entries(envRecord)) {
-      const normalized = k.trim().toUpperCase();
+      const normalized = k.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toUpperCase();
       if ((normalized === upperKey || normalized === lowerKey) && typeof v === "string" && v.trim()) {
         return cleanSecret(v);
       }
@@ -91,7 +91,7 @@ function resolveSecret(env: unknown, key: string): string | undefined {
       return cleanSecret(process.env[key] as string);
     }
     for (const [k, v] of Object.entries(process.env)) {
-      const normalized = k.trim().toUpperCase();
+      const normalized = k.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toUpperCase();
       if ((normalized === upperKey || normalized === lowerKey) && typeof v === "string" && v.trim()) {
         return cleanSecret(v);
       }
@@ -232,12 +232,44 @@ export const onRequestPost = async (context: {
       );
     }
 
-    // 5. Secure Server-Side Environment Variables
-    const rawApiKey = resolveSecret(env, "RESEND_API_KEY");
+    // 5. Secure Server-Side Environment Variables & Safe Diagnostics
+    const contextRecord = context as Record<string, unknown> | undefined;
+    const envObj = (env || contextRecord?.env) as Record<string, unknown> | undefined;
+
+    const rawApiKey =
+      resolveSecret(env, "RESEND_API_KEY") ||
+      (contextRecord ? resolveSecret(contextRecord.env, "RESEND_API_KEY") : undefined) ||
+      (contextRecord?.cloudflare ? resolveSecret((contextRecord.cloudflare as Record<string, unknown>).env, "RESEND_API_KEY") : undefined) ||
+      (contextRecord?.platform ? resolveSecret((contextRecord.platform as Record<string, unknown>).env, "RESEND_API_KEY") : undefined);
+
     const recipient = resolveSecret(env, "CONTACT_EMAIL") || DEFAULT_TO;
     const fromEmail = resolveSecret(env, "FROM_EMAIL") || DEFAULT_FROM;
 
+    // Safe Diagnostic Snapshot (Boolean / count indicators only - NEVER secret values)
+    const envKeys = envObj && typeof envObj === "object" ? Object.keys(envObj) : [];
+    const normalizedEnvKeys = envKeys.map((k) =>
+      k.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toUpperCase()
+    );
+    const hasResendApiKey =
+      normalizedEnvKeys.includes("RESEND_API_KEY") ||
+      normalizedEnvKeys.some((k) => k.includes("RESEND"));
+    const isResolved = Boolean(rawApiKey);
+
+    console.log(
+      "[FyreGoose /api/contact] Environment Diagnostics:",
+      JSON.stringify({
+        hasContext: Boolean(context),
+        hasEnvObject: Boolean(envObj),
+        envKeyCount: envKeys.length,
+        hasResendApiKey,
+        isResolved,
+      })
+    );
+
     if (!rawApiKey) {
+      console.warn(
+        "[FyreGoose /api/contact] RESEND_API_KEY not resolved in runtime environment. Returning 503."
+      );
       return jsonResponse(
         {
           success: false,
@@ -248,6 +280,10 @@ export const onRequestPost = async (context: {
         503
       );
     }
+
+    console.log(
+      "[FyreGoose /api/contact] RESEND_API_KEY verified. Proceeding with transmission."
+    );
 
     // Clean authorization token in case user prepended 'Bearer '
     const apiKey = rawApiKey.startsWith("Bearer ")
