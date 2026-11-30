@@ -5,7 +5,7 @@
  */
 
 interface Env {
-  RESEND_API_KEY?: string;
+  RESEND_API_KEY?: string | { get?: () => Promise<unknown>; value?: string };
   CONTACT_EMAIL?: string;
   FROM_EMAIL?: string;
 }
@@ -66,44 +66,36 @@ function cleanSecret(val: string): string {
   return cleaned;
 }
 
-function resolveSecret(env: unknown, key: string): string | undefined {
-  if (!key) return undefined;
-  const upperKey = key.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toUpperCase();
-  const lowerKey = upperKey.toLowerCase();
+async function getResendApiKey(env: Env | undefined): Promise<string | undefined> {
+  if (!env) return undefined;
 
-  // 1. Check direct env object passed by Cloudflare Pages context.env
-  if (env && typeof env === "object") {
-    const envRecord = env as Record<string, unknown>;
-    if (typeof envRecord[key] === "string" && (envRecord[key] as string).trim()) {
-      return cleanSecret(envRecord[key] as string);
-    }
-    for (const [k, v] of Object.entries(envRecord)) {
-      const normalized = k.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toUpperCase();
-      if ((normalized === upperKey || normalized === lowerKey) && typeof v === "string" && v.trim()) {
-        return cleanSecret(v);
+  // Official Cloudflare Pages context.env binding: strict lookup for RESEND_API_KEY
+  const raw = env.RESEND_API_KEY;
+  if (!raw) return undefined;
+
+  // Case 1: Standard Cloudflare Pages Secret (Primitive string)
+  if (typeof raw === "string") {
+    const cleaned = cleanSecret(raw);
+    return cleaned.length > 0 ? cleaned : undefined;
+  }
+
+  // Case 2: Cloudflare Secrets Store Binding (Object with async .get())
+  if (typeof raw === "object" && raw !== null && typeof (raw as Record<string, unknown>).get === "function") {
+    try {
+      const val = await (raw as { get: () => Promise<unknown> }).get();
+      if (typeof val === "string") {
+        const cleaned = cleanSecret(val);
+        return cleaned.length > 0 ? cleaned : undefined;
       }
+    } catch {
+      return undefined;
     }
   }
 
-  // 2. Check process.env (Node.js compatibility mode / edge polyfill in Cloudflare Workers)
-  if (typeof process !== "undefined" && process?.env && typeof process.env === "object") {
-    if (typeof process.env[key] === "string" && process.env[key]?.trim()) {
-      return cleanSecret(process.env[key] as string);
-    }
-    for (const [k, v] of Object.entries(process.env)) {
-      const normalized = k.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toUpperCase();
-      if ((normalized === upperKey || normalized === lowerKey) && typeof v === "string" && v.trim()) {
-        return cleanSecret(v);
-      }
-    }
-  }
-
-  // 3. Check globalThis scope
-  if (typeof globalThis !== "undefined" && typeof globalThis === "object") {
-    const globalRecord = globalThis as Record<string, unknown>;
-    if (typeof globalRecord[key] === "string" && (globalRecord[key] as string)?.trim()) {
-      return cleanSecret(globalRecord[key] as string);
-    }
+  // Case 3: Object wrapper with .value
+  if (typeof raw === "object" && raw !== null && typeof (raw as Record<string, unknown>).value === "string") {
+    const cleaned = cleanSecret((raw as { value: string }).value);
+    return cleaned.length > 0 ? cleaned : undefined;
   }
 
   return undefined;
@@ -232,36 +224,26 @@ export const onRequestPost = async (context: {
       );
     }
 
-    // 5. Secure Server-Side Environment Variables & Safe Diagnostics
-    const contextRecord = context as Record<string, unknown> | undefined;
-    const envObj = (env || contextRecord?.env) as Record<string, unknown> | undefined;
+    // 5. Official Cloudflare Pages Secret Resolution
+    const rawApiKey = await getResendApiKey(env);
+    const recipient =
+      (typeof env?.CONTACT_EMAIL === "string" && env.CONTACT_EMAIL.trim()) ||
+      DEFAULT_TO;
+    const fromEmail =
+      (typeof env?.FROM_EMAIL === "string" && env.FROM_EMAIL.trim()) ||
+      DEFAULT_FROM;
 
-    const rawApiKey =
-      resolveSecret(env, "RESEND_API_KEY") ||
-      (contextRecord ? resolveSecret(contextRecord.env, "RESEND_API_KEY") : undefined) ||
-      (contextRecord?.cloudflare ? resolveSecret((contextRecord.cloudflare as Record<string, unknown>).env, "RESEND_API_KEY") : undefined) ||
-      (contextRecord?.platform ? resolveSecret((contextRecord.platform as Record<string, unknown>).env, "RESEND_API_KEY") : undefined);
-
-    const recipient = resolveSecret(env, "CONTACT_EMAIL") || DEFAULT_TO;
-    const fromEmail = resolveSecret(env, "FROM_EMAIL") || DEFAULT_FROM;
-
-    // Safe Diagnostic Snapshot (Boolean / count indicators only - NEVER secret values)
-    const envKeys = envObj && typeof envObj === "object" ? Object.keys(envObj) : [];
-    const normalizedEnvKeys = envKeys.map((k) =>
-      k.replace(/[\u200B-\u200D\uFEFF]/g, "").trim().toUpperCase()
-    );
-    const hasResendApiKey =
-      normalizedEnvKeys.includes("RESEND_API_KEY") ||
-      normalizedEnvKeys.some((k) => k.includes("RESEND"));
+    // Strict, safe diagnostic check (Reports only exact presence and binding type - NEVER secret values)
+    const exactKeyExists = Boolean(env && "RESEND_API_KEY" in env);
+    const bindingType = env ? typeof env.RESEND_API_KEY : "undefined";
     const isResolved = Boolean(rawApiKey);
 
     console.log(
-      "[FyreGoose /api/contact] Environment Diagnostics:",
+      "[FyreGoose /api/contact] Cloudflare Secret Check:",
       JSON.stringify({
-        hasContext: Boolean(context),
-        hasEnvObject: Boolean(envObj),
-        envKeyCount: envKeys.length,
-        hasResendApiKey,
+        hasEnv: Boolean(env),
+        exactKeyExists,
+        bindingType,
         isResolved,
       })
     );
