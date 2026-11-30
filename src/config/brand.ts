@@ -93,7 +93,7 @@ export const BRAND_CONFIG = {
         "Xcode",
       ],
       geometryName: "The Layered Mobile-Device Glass Structure",
-      priority: "Primary Commercial Focus",
+      priority: "Application Engineering Capability",
     },
     {
       id: "web",
