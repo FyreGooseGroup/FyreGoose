@@ -90,7 +90,7 @@ export default function AboutPage() {
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef] leading-snug">
-                    &ldquo;To combine creativity, AI, and modern technologies to develop useful, innovative software and solutions.&rdquo;
+                    &ldquo;To combine creativity and AI to build innovative solutions that help businesses, governments, and consumers succeed.&rdquo;
                   </h2>
                 </div>
                 <p className="text-sm text-[#9da2a8] leading-relaxed font-light pt-4 border-t border-white/[0.08]">
@@ -110,7 +110,7 @@ export default function AboutPage() {
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef] leading-snug">
-                    &ldquo;To build an internationally relevant technology enterprise creating innovative products, software, intelligent systems, and future technologies.&rdquo;
+                    &ldquo;To shape a future where technology advances humanity, not replaces it.&rdquo;
                   </h2>
                 </div>
                 <p className="text-sm text-[#9da2a8] leading-relaxed font-light pt-4 border-t border-white/[0.08]">
