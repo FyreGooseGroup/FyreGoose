@@ -196,14 +196,17 @@ export default function AboutPage() {
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-normal text-[#f1f2ef]">
-                Founder &amp; Engineering Leadership
+                Founder &amp; Leadership
               </h2>
             </div>
 
             <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6">
               <div className="space-y-4 text-base text-[#9da2a8] leading-relaxed font-light">
                 <p>
-                  FyreGoose was founded by Janith Perera, driven by a passion for software engineering, creative problem-solving, and intelligent technology. He leads the engineering direction and product development with a focus on building meaningful software and exploring new technological possibilities.
+                  FyreGoose was founded by Janith Perera, driven by curiosity for technological innovation, artificial intelligence, and creative problem-solving. His work centers on exploring emerging technologies, practical AI applications, and intelligent data systems—using software engineering as an essential instrument to transform ideas into dependable, real-world solutions.
+                </p>
+                <p>
+                  He guides FyreGoose with an emphasis on solving complex challenges through thoughtful exploration, disciplined development, and a continuous interest in how intelligent infrastructure can create meaningful technological advancements.
                 </p>
               </div>
 
