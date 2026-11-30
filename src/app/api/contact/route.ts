@@ -8,6 +8,60 @@ import {
 } from "@/lib/inquiry";
 import { checkRateLimit } from "@/lib/rateLimit";
 
+function cleanSecret(val: string): string {
+  let cleaned = val.trim();
+  if (
+    (cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+    (cleaned.startsWith("'") && cleaned.endsWith("'"))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  return cleaned;
+}
+
+function resolveSecret(envObj: unknown, key: string): string | undefined {
+  if (!key) return undefined;
+  const upperKey = key.toUpperCase();
+  const lowerKey = key.toLowerCase();
+
+  // 1. Check provided env object
+  if (envObj && typeof envObj === "object") {
+    const envRecord = envObj as Record<string, unknown>;
+    if (typeof envRecord[key] === "string" && envRecord[key]?.trim()) {
+      return cleanSecret(envRecord[key] as string);
+    }
+    for (const [k, v] of Object.entries(envRecord)) {
+      const normalized = k.trim().toUpperCase();
+      if ((normalized === upperKey || normalized === lowerKey) && typeof v === "string" && v.trim()) {
+        return cleanSecret(v);
+      }
+    }
+  }
+
+  // 2. Check process.env
+  if (typeof process !== "undefined" && process?.env && typeof process.env === "object") {
+    if (typeof process.env[key] === "string" && process.env[key]?.trim()) {
+      return cleanSecret(process.env[key] as string);
+    }
+    for (const [k, v] of Object.entries(process.env)) {
+      const normalized = k.trim().toUpperCase();
+      if ((normalized === upperKey || normalized === lowerKey) && typeof v === "string" && v.trim()) {
+        return cleanSecret(v);
+      }
+    }
+  }
+
+  // 3. Check globalThis
+  if (typeof globalThis !== "undefined" && typeof globalThis === "object") {
+    const globalRecord = globalThis as Record<string, unknown>;
+    if (typeof globalRecord[key] === "string" && (globalRecord[key] as string)?.trim()) {
+      return cleanSecret(globalRecord[key] as string);
+    }
+  }
+
+  return undefined;
+}
+
 export async function POST(request: Request) {
   try {
     // 1. Client IP Extraction & Rate Limiting
@@ -73,11 +127,11 @@ export async function POST(request: Request) {
     const timestamp = new Date().toUTCString();
 
     // 4. Server-Side Environment Variable Check
-    const apiKey = process.env.RESEND_API_KEY;
-    const recipient = process.env.CONTACT_EMAIL || RESEND_CONFIG.defaultTo;
-    const fromEmail = process.env.FROM_EMAIL || RESEND_CONFIG.defaultFrom;
+    const rawApiKey = resolveSecret(process.env, "RESEND_API_KEY");
+    const recipient = resolveSecret(process.env, "CONTACT_EMAIL") || RESEND_CONFIG.defaultTo;
+    const fromEmail = resolveSecret(process.env, "FROM_EMAIL") || RESEND_CONFIG.defaultFrom;
 
-    if (!apiKey) {
+    if (!rawApiKey) {
       console.warn(
         "[FyreGoose /api/contact] RESEND_API_KEY environment variable is not configured."
       );
@@ -91,6 +145,10 @@ export async function POST(request: Request) {
         { status: 503 }
       );
     }
+
+    const apiKey = rawApiKey.startsWith("Bearer ")
+      ? rawApiKey.slice(7).trim()
+      : rawApiKey;
 
     // 5. Build Email Templates
     const htmlContent = buildInquiryHtml({ ...sanitized, timestamp });

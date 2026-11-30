@@ -55,6 +55,60 @@ function sanitize(str: string): string {
     .replace(/'/g, "&#039;");
 }
 
+function cleanSecret(val: string): string {
+  let cleaned = val.trim();
+  if (
+    (cleaned.startsWith('"') && cleaned.endsWith('"')) ||
+    (cleaned.startsWith("'") && cleaned.endsWith("'"))
+  ) {
+    cleaned = cleaned.slice(1, -1).trim();
+  }
+  return cleaned;
+}
+
+function resolveSecret(env: unknown, key: string): string | undefined {
+  if (!key) return undefined;
+  const upperKey = key.toUpperCase();
+  const lowerKey = key.toLowerCase();
+
+  // 1. Check direct env object passed by Cloudflare Pages context.env
+  if (env && typeof env === "object") {
+    const envRecord = env as Record<string, unknown>;
+    if (typeof envRecord[key] === "string" && envRecord[key]?.trim()) {
+      return cleanSecret(envRecord[key] as string);
+    }
+    for (const [k, v] of Object.entries(envRecord)) {
+      const normalized = k.trim().toUpperCase();
+      if ((normalized === upperKey || normalized === lowerKey) && typeof v === "string" && v.trim()) {
+        return cleanSecret(v);
+      }
+    }
+  }
+
+  // 2. Check process.env (Node.js compatibility mode / edge polyfill in Cloudflare Workers)
+  if (typeof process !== "undefined" && process?.env && typeof process.env === "object") {
+    if (typeof process.env[key] === "string" && process.env[key]?.trim()) {
+      return cleanSecret(process.env[key] as string);
+    }
+    for (const [k, v] of Object.entries(process.env)) {
+      const normalized = k.trim().toUpperCase();
+      if ((normalized === upperKey || normalized === lowerKey) && typeof v === "string" && v.trim()) {
+        return cleanSecret(v);
+      }
+    }
+  }
+
+  // 3. Check globalThis scope
+  if (typeof globalThis !== "undefined" && typeof globalThis === "object") {
+    const globalRecord = globalThis as Record<string, unknown>;
+    if (typeof globalRecord[key] === "string" && (globalRecord[key] as string)?.trim()) {
+      return cleanSecret(globalRecord[key] as string);
+    }
+  }
+
+  return undefined;
+}
+
 function jsonResponse(data: unknown, status = 200, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(data), {
     status,
@@ -79,9 +133,13 @@ export const onRequestOptions = async () => {
 
 export const onRequestPost = async (context: {
   request: Request;
-  env: Env;
+  env?: Env;
+  [key: string]: unknown;
 }): Promise<Response> => {
-  const { request, env } = context;
+  const { request, env } = context || {};
+  if (!request) {
+    return jsonResponse({ success: false, error: "Invalid request context." }, 400);
+  }
 
   try {
     // 1. IP extraction & Rate limiting
@@ -175,11 +233,11 @@ export const onRequestPost = async (context: {
     }
 
     // 5. Secure Server-Side Environment Variables
-    const apiKey = env.RESEND_API_KEY;
-    const recipient = env.CONTACT_EMAIL || DEFAULT_TO;
-    const fromEmail = env.FROM_EMAIL || DEFAULT_FROM;
+    const rawApiKey = resolveSecret(env, "RESEND_API_KEY");
+    const recipient = resolveSecret(env, "CONTACT_EMAIL") || DEFAULT_TO;
+    const fromEmail = resolveSecret(env, "FROM_EMAIL") || DEFAULT_FROM;
 
-    if (!apiKey) {
+    if (!rawApiKey) {
       return jsonResponse(
         {
           success: false,
@@ -190,6 +248,11 @@ export const onRequestPost = async (context: {
         503
       );
     }
+
+    // Clean authorization token in case user prepended 'Bearer '
+    const apiKey = rawApiKey.startsWith("Bearer ")
+      ? rawApiKey.slice(7).trim()
+      : rawApiKey;
 
     const domainLabel = DOMAIN_LABELS[domainKey] || domainKey || "General Inquiry";
     const timestamp = new Date().toUTCString();
