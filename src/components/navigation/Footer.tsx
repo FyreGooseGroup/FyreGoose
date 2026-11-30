@@ -56,7 +56,10 @@ export default function Footer() {
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <a
-                  href={`mailto:${BRAND_CONFIG.contact.email}`}
+                  href={BRAND_CONFIG.contact.emailComposeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Compose email to contact@fyregoose.com in Gmail (opens in a new tab)"
                   className="inline-flex items-center gap-2 text-xs font-mono text-[#f1f2ef] hover:text-[#3aafa9] transition-colors px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-[#3aafa9]/40"
                 >
                   <span className="text-[#3aafa9] font-sans">✉</span>

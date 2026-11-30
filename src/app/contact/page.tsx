@@ -48,30 +48,21 @@ export default function ContactPage() {
                       Formal Inquiries &amp; Scopes
                     </h2>
                     <p className="text-sm text-[#9da2a8] leading-relaxed font-light">
-                      Send architectural briefs, RFPs, or general communications directly to our official mailboxes:
+                      Send architectural briefs, RFPs, or general communications directly to our official mailbox:
                     </p>
                   </div>
 
-                  <div className="pt-2 space-y-3">
+                  <div className="pt-2">
                     <a
                       id="official-contact-email-btn"
-                      href="mailto:contact@fyregoose.com"
-                      aria-label="Send email to contact@fyregoose.com"
+                      href={BRAND_CONFIG.contact.emailComposeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Compose email to contact@fyregoose.com in Gmail (opens in a new tab)"
                       className="group inline-flex items-center gap-3 px-4 sm:px-5 py-3 rounded-xl bg-white/[0.03] border border-white/15 hover:border-[#3aafa9] hover:bg-[#3aafa9]/10 transition-all text-[12px] sm:text-sm font-mono text-[#f1f2ef] hover:text-[#3aafa9] w-full"
                     >
                       <span className="text-base text-[#3aafa9] shrink-0">✉</span>
-                      <span className="break-all sm:break-normal">contact@fyregoose.com</span>
-                      <span className="ml-auto text-xs opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0">&rarr;</span>
-                    </a>
-
-                    <a
-                      id="official-hello-email-btn"
-                      href="mailto:hello@fyregoose.com"
-                      aria-label="Send email to hello@fyregoose.com"
-                      className="group inline-flex items-center gap-3 px-4 sm:px-5 py-3 rounded-xl bg-white/[0.03] border border-white/15 hover:border-[#3aafa9] hover:bg-[#3aafa9]/10 transition-all text-[12px] sm:text-sm font-mono text-[#f1f2ef] hover:text-[#3aafa9] w-full"
-                    >
-                      <span className="text-base text-[#3aafa9] shrink-0">✉</span>
-                      <span className="break-all sm:break-normal">hello@fyregoose.com</span>
+                      <span className="break-all sm:break-normal">{BRAND_CONFIG.contact.email}</span>
                       <span className="ml-auto text-xs opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0">&rarr;</span>
                     </a>
                   </div>

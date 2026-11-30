@@ -10,7 +10,7 @@ interface FormState {
   organization: string;
   domain: string;
   message: string;
-  website_check: string; // Honeypot field
+  website_check: string;
 }
 
 const INITIAL_STATE: FormState = {
@@ -27,7 +27,6 @@ export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  // Anti-bot speed tracking: Record form mount timestamp
   const [formLoadTime] = useState<number>(() => Date.now());
   const isSubmittingRef = useRef<boolean>(false);
 
@@ -43,6 +42,7 @@ export default function ContactForm() {
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     if (!email) {
       errors.email = "Please provide your work email address.";
     } else if (!emailRegex.test(email)) {
@@ -58,10 +58,8 @@ export default function ContactForm() {
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    // Explicitly prevent default form submission and page refresh
     e.preventDefault();
 
-    // Prevent duplicate or overlapping submissions
     if (status === "submitting" || isSubmittingRef.current) {
       return;
     }
@@ -86,8 +84,8 @@ export default function ContactForm() {
           organization: formData.organization.trim(),
           domain: formData.domain,
           message: formData.message.trim(),
-          honeypot: formData.website_check, // Spam trap
-          form_load_time: formLoadTime, // Anti-bot speed verification
+          honeypot: formData.website_check,
+          form_load_time: formLoadTime,
         }),
       });
 
@@ -97,18 +95,21 @@ export default function ContactForm() {
         setStatus("success");
       } else {
         setStatus("error");
+
         setErrorMessage(
           data?.error ||
             "Unable to transmit inquiry. Please contact us directly at " +
               BRAND_CONFIG.contact.email +
               " or via WhatsApp."
         );
+
         if (data?.errors) {
           setFieldErrors(data.errors);
         }
       }
     } catch {
       setStatus("error");
+
       setErrorMessage(
         "Network connection interrupted. Please transmit your brief directly to " +
           BRAND_CONFIG.contact.email +
@@ -133,15 +134,19 @@ export default function ContactForm() {
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#3aafa9]/15 text-[#3aafa9] border border-[#3aafa9]/35">
           <span className="text-xl">✓</span>
         </div>
+
         <h3 className="text-2xl font-normal text-[#f1f2ef]">
           Inquiry Transmitted
         </h3>
+
         <p className="text-base text-[#f1f2ef] max-w-md mx-auto leading-relaxed font-light">
           Your inquiry has been successfully transmitted. Thank you for contacting FyreGoose.
         </p>
+
         <p className="text-xs text-[#858b91] font-mono">
           DISPATCH CONFIRMED &bull; {BRAND_CONFIG.contact.email}
         </p>
+
         <div className="pt-2">
           <button
             type="button"
@@ -167,6 +172,7 @@ export default function ContactForm() {
         <span className="hamol-eyebrow text-[#3aafa9]">
           INQUIRY SPECIFICATION
         </span>
+
         <span className="hamol-eyebrow">ALL DOMAINS</span>
       </div>
 
@@ -175,17 +181,39 @@ export default function ContactForm() {
         <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-200 text-xs sm:text-sm space-y-2.5">
           <div className="flex items-start gap-2.5">
             <AlertCircle className="h-4 w-4 text-rose-400 shrink-0 mt-0.5" />
+
             <p className="leading-relaxed">{errorMessage}</p>
           </div>
+
           <div className="flex flex-wrap gap-3 pt-1 border-t border-rose-500/20 text-xs font-mono">
             <a
-              href={`mailto:${BRAND_CONFIG.contact.email}?subject=Project%20Inquiry%20from%20Website&body=${encodeURIComponent(
-                `Name: ${formData.name}\nEmail: ${formData.email}\nOrganization: ${formData.organization}\nDomain: ${formData.domain}\n\nProject Scope:\n${formData.message}`
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                BRAND_CONFIG.contact.email
+              )}&su=${encodeURIComponent(
+                "Project Inquiry from FyreGoose Website"
+              )}&body=${encodeURIComponent(
+                `Hello FyreGoose Team,
+
+I would like to discuss a potential project.
+
+Name: ${formData.name}
+Email: ${formData.email}
+Organization: ${formData.organization}
+Technology Domain: ${formData.domain}
+
+Project Scope:
+${formData.message}
+
+Best regards,
+${formData.name}`
               )}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[#3aafa9] hover:underline"
             >
-              ✉ Open Mail Application &rarr;
+              ✉ Open Gmail &rarr;
             </a>
+
             <a
               href={BRAND_CONFIG.contact.whatsappUrl}
               target="_blank"
@@ -207,6 +235,7 @@ export default function ContactForm() {
           >
             Name *
           </label>
+
           <input
             id="inquiry-name"
             name="name"
@@ -217,6 +246,7 @@ export default function ContactForm() {
             value={formData.name}
             onChange={(e) => {
               setFormData({ ...formData, name: e.target.value });
+
               if (fieldErrors.name) {
                 setFieldErrors({ ...fieldErrors, name: "" });
               }
@@ -227,6 +257,7 @@ export default function ContactForm() {
                 : "border-white/[0.08] focus:border-[#3aafa9]"
             }`}
           />
+
           {fieldErrors.name && (
             <p className="text-[11px] font-mono text-rose-400">
               {fieldErrors.name}
@@ -241,6 +272,7 @@ export default function ContactForm() {
           >
             Work Email *
           </label>
+
           <input
             id="inquiry-email"
             name="email"
@@ -251,6 +283,7 @@ export default function ContactForm() {
             value={formData.email}
             onChange={(e) => {
               setFormData({ ...formData, email: e.target.value });
+
               if (fieldErrors.email) {
                 setFieldErrors({ ...fieldErrors, email: "" });
               }
@@ -261,6 +294,7 @@ export default function ContactForm() {
                 : "border-white/[0.08] focus:border-[#3aafa9]"
             }`}
           />
+
           {fieldErrors.email && (
             <p className="text-[11px] font-mono text-rose-400">
               {fieldErrors.email}
@@ -278,6 +312,7 @@ export default function ContactForm() {
           >
             Organization / Venture
           </label>
+
           <input
             id="inquiry-org"
             name="organization"
@@ -299,6 +334,7 @@ export default function ContactForm() {
           >
             Primary Technology Domain *
           </label>
+
           <select
             id="inquiry-domain"
             name="domain"
@@ -327,6 +363,7 @@ export default function ContactForm() {
         >
           Inquiry Details *
         </label>
+
         <textarea
           id="inquiry-message"
           name="message"
@@ -337,6 +374,7 @@ export default function ContactForm() {
           value={formData.message}
           onChange={(e) => {
             setFormData({ ...formData, message: e.target.value });
+
             if (fieldErrors.message) {
               setFieldErrors({ ...fieldErrors, message: "" });
             }
@@ -347,6 +385,7 @@ export default function ContactForm() {
               : "border-white/[0.08] focus:border-[#3aafa9]"
           }`}
         />
+
         {fieldErrors.message && (
           <p className="text-[11px] font-mono text-rose-400">
             {fieldErrors.message}
@@ -366,7 +405,10 @@ export default function ContactForm() {
         }}
         aria-hidden="true"
       >
-        <label htmlFor="website_security_token">Security Token (Leave Empty)</label>
+        <label htmlFor="website_security_token">
+          Security Token (Leave Empty)
+        </label>
+
         <input
           id="website_security_token"
           name="security_check"
@@ -404,6 +446,7 @@ export default function ContactForm() {
             </>
           )}
         </button>
+
         <p className="text-[11px] font-mono text-center text-[#858b91] mt-3">
           DIRECT TRANSMISSION &bull; CONFIDENTIAL REVIEW
         </p>

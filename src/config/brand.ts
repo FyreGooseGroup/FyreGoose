@@ -15,17 +15,24 @@ export const BRAND_CONFIG = {
   // Contact Channels (Official Direct Communications)
   contact: {
     email: "contact@fyregoose.com",
-    helloEmail: "hello@fyregoose.com",
+
+    // Opens Gmail Compose with the official contact address pre-filled.
+    emailComposeUrl:
+      "https://mail.google.com/mail/?view=cm&fs=1&to=contact@fyregoose.com",
+
     whatsappUrl: "https://wa.me/94713078434",
-    // Important: Phone number is not displayed as text anywhere on the website per brand guidelines
+
+    // Important: Phone number is not displayed as text anywhere on the website per brand guidelines.
   },
 
   // Official Logo Assets
   assets: {
     // Official Website Logo (Header top-left, 2D transparent PNG)
     logo: "/FyreGooselogopng.png",
+
     // Central Logo Artifact
     artifact: "/FyreGooselogopng.png",
+
     // Favicon & Browser Tab Icons (strictly square)
     favicon: "/favicon.png",
     faviconIco: "/favicon.ico",
@@ -34,19 +41,19 @@ export const BRAND_CONFIG = {
   // Visual System & Provisional Brand Accent Tokens
   theme: {
     colors: {
-      brand: "#3AAFA9",           // Provisional primary brand accent
+      brand: "#3AAFA9",
       brandHover: "#45BFB9",
       brandGlow: "rgba(58, 175, 169, 0.25)",
       brandSurface: "rgba(58, 175, 169, 0.08)",
-      void: "#07090E",            // Primary deep space void
-      horizon: "#0B0F17",         // Secondary space horizon / subtle surface
-      surface: "rgba(255, 255, 255, 0.035)", // Frosted glass pills & cards
+      void: "#07090E",
+      horizon: "#0B0F17",
+      surface: "rgba(255, 255, 255, 0.035)",
       surfaceHover: "rgba(255, 255, 255, 0.065)",
-      border: "rgba(255, 255, 255, 0.09)", // Hairline borders
+      border: "rgba(255, 255, 255, 0.09)",
       borderHover: "rgba(255, 255, 255, 0.22)",
-      textPrimary: "#F8FAFC",     // Stark off-white for headers & active states
-      textSecondary: "#94A3B8",   // Crisp slate for body descriptions
-      textMuted: "#64748B",       // Monospace tags, ordinals, metadata
+      textPrimary: "#F8FAFC",
+      textSecondary: "#94A3B8",
+      textMuted: "#64748B",
     },
   },
 
@@ -94,7 +101,8 @@ export const BRAND_CONFIG = {
       title: "Web Application Development",
       shortTitle: "Web Applications",
       badge: "Modern Web Application Engineering",
-      tagline: "Modern Web Applications, Responsive Interfaces & Frontend Architecture",
+      tagline:
+        "Modern Web Applications, Responsive Interfaces & Frontend Architecture",
       description:
         "Building responsive, reliable web applications and digital interfaces with modern web standards, modular component architecture, and clean client-server integration.",
       focus: [
@@ -149,7 +157,8 @@ export const BRAND_CONFIG = {
       title: "Applied Artificial Intelligence & Intelligent Systems",
       shortTitle: "Applied AI & Systems",
       badge: "Applied AI & Intelligent Systems",
-      tagline: "Practical ML Integration, Computer Vision & Intelligent Workflows",
+      tagline:
+        "Practical ML Integration, Computer Vision & Intelligent Workflows",
       description:
         "Exploring practical artificial intelligence integration for software—evaluating computer vision models, API-driven machine intelligence, and smart workflow automation.",
       focus: [
@@ -176,7 +185,8 @@ export const BRAND_CONFIG = {
       title: "Software Engineering & Innovation",
       shortTitle: "Software Engineering & R&D",
       badge: "Software Engineering & Innovation",
-      tagline: "Software Design Foundations, Technical R&D & Internal Tools",
+      tagline:
+        "Software Design Foundations, Technical R&D & Internal Tools",
       description:
         "Conducting technical experimentation and exploring software foundations, developer utilities, and architectural concepts that inform our long-term engineering direction.",
       focus: [
