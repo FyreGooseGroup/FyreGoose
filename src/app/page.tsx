@@ -4,6 +4,7 @@ import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
 import HeroVisual from "@/components/hero/HeroVisual";
 import DomainListSection from "@/components/domains/DomainListSection";
+import FeedbackSection from "@/components/feedback/FeedbackSection";
 import ApproachSection from "@/components/approach/ApproachSection";
 import { BRAND_CONFIG } from "@/config/brand";
 
@@ -165,6 +166,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Section 3.5: Client Feedback Carousel */}
+        <FeedbackSection />
 
         {/* Section 4: 3-Stage Engineering Approach */}
         <ApproachSection />
