@@ -6,9 +6,17 @@ import HeroVisual from "@/components/hero/HeroVisual";
 import DomainListSection from "@/components/domains/DomainListSection";
 import FeedbackSection from "@/components/feedback/FeedbackSection";
 import ApproachSection from "@/components/approach/ApproachSection";
+import ProjectShowcaseRow from "@/components/projects/ProjectShowcaseRow";
 import { BRAND_CONFIG } from "@/config/brand";
+import { getFeaturedProjects } from "@/data/projects";
+import { hasPublicAsset } from "@/lib/projectAssets";
 
 export default function Home() {
+  const featuredProjects = getFeaturedProjects().map((project) => ({
+    project,
+    assetAvailable: hasPublicAsset(project.homepageImage.src),
+  }));
+
   return (
     <div className="flex min-h-screen flex-col bg-[#0b0d10] text-[#f1f2ef]">
       <Header />
@@ -91,8 +99,8 @@ export default function Home() {
         <DomainListSection />
 
         {/* Section 3: Engineering Demonstrations & Prototypes Preview */}
-        <section className="py-24 border-t border-white/[0.08] bg-[#0b0d10]">
-          <div className="hamol-container space-y-12">
+        <section id="portfolio" className="py-24 border-t border-white/[0.08] bg-[#0b0d10]">
+          <div className="hamol-container space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-white/[0.08] pb-8">
               <div>
                 <p className="hamol-eyebrow mb-2">PORTFOLIO &bull; 02</p>
@@ -109,60 +117,14 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Card 1: Genuine Client Project */}
-              <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all flex flex-col justify-between">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#f59e0b]">01 // CLIENT WORK &bull; MOBILE</span>
-                    <span className="status-active-dot" />
-                  </div>
-                  <h3 className="text-2xl font-normal text-[#f1f2ef]">
-                    Mobile Lending Management System
-                  </h3>
-                  <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
-                    A tailored mobile lending and portfolio management system engineered for an active commercial client. Integrates borrower profile tracking, repayment schedule calculation, and field operational workflows under strict client confidentiality.
-                  </p>
-                  <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
-                    {["Flutter", "Dart", "REST APIs", "Offline Storage"].map((t) => (
-                      <span key={t} className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#9da2a8] border border-white/[0.08]">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#858b91]">
-                  <span>Client Project // Confidential</span>
-                  <span className="text-[#f59e0b]">↗</span>
-                </div>
-              </div>
-
-              {/* Card 2: Architecture Prototype */}
-              <div className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all flex flex-col justify-between">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-[#f59e0b]">02 // ARCHITECTURE PROTOTYPE</span>
-                    <span className="status-active-dot" />
-                  </div>
-                  <h3 className="text-2xl font-normal text-[#f1f2ef]">
-                    Offline-First State Synchronization Engine
-                  </h3>
-                  <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
-                    An internal mobile architecture prototype exploring resilient local-first data persistence, conflict resolution, and background queue synchronization for responsive mobile interfaces.
-                  </p>
-                  <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.06]">
-                    {["Flutter", "Dart", "SQLite", "State Sync"].map((t) => (
-                      <span key={t} className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#94a3b8] border border-white/[0.08]">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#858b91]">
-                  <span>Prototype // In Development</span>
-                  <span className="text-[#f59e0b]">↗</span>
-                </div>
-              </div>
+            <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
+              {featuredProjects.map(({ project, assetAvailable }) => (
+                <ProjectShowcaseRow
+                  key={project.id}
+                  project={project}
+                  assetAvailable={assetAvailable}
+                />
+              ))}
             </div>
           </div>
         </section>

@@ -2,6 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
+import ProjectShowcaseRow from "@/components/projects/ProjectShowcaseRow";
+import { PROJECTS } from "@/data/projects";
+import { hasPublicAsset } from "@/lib/projectAssets";
 
 export const metadata = {
   title: "Projects & Portfolio",
@@ -9,29 +12,7 @@ export const metadata = {
     "Client engineering work, architectural prototypes, and software craft from FyreGoose across mobile, web, backend, and applied AI.",
 };
 
-const PROTOTYPES = [
-  {
-    id: "client-lending",
-    ordinal: "01",
-    title: "Mobile Lending Management System",
-    domain: "Mobile Application Development",
-    accent: "#f59e0b",
-    description:
-      "A custom mobile lending and portfolio management system engineered for an active commercial client. Integrates borrower profile tracking, repayment schedule calculation, and field operational workflows under strict client confidentiality.",
-    tech: ["Flutter", "Dart", "REST APIs", "Offline Storage"],
-    status: "Client Project // Confidential",
-  },
-  {
-    id: "mobile-sync",
-    ordinal: "02",
-    title: "Offline-First State Synchronization Engine",
-    domain: "Mobile Application Development",
-    accent: "#f59e0b",
-    description:
-      "An internal mobile architecture prototype exploring resilient local-first data persistence, conflict resolution, and background queue synchronization for responsive mobile interfaces.",
-    tech: ["Flutter", "Dart", "SQLite", "State Sync"],
-    status: "Prototype // In Development",
-  },
+const TECHNICAL_EXPLORATIONS = [
   {
     id: "backend-streaming",
     ordinal: "03",
@@ -68,6 +49,11 @@ const PROTOTYPES = [
 ];
 
 export default function ProjectsPage() {
+  const projectEntries = PROJECTS.map((project) => ({
+    project,
+    assetAvailable: hasPublicAsset(project.homepageImage.src),
+  }));
+
   return (
     <div className="flex min-h-screen flex-col bg-[#0b0d10] text-[#f1f2ef]">
       <Header />
@@ -90,21 +76,43 @@ export default function ProjectsPage() {
           </div>
         </section>
 
-        {/* Prototype Grid */}
+        {/* Primary Project Portfolio Showcase (Centralized PROJECTS Data) */}
         <section className="py-24 bg-[#0c0e10]">
-          <div className="hamol-container space-y-12">
+          <div className="hamol-container space-y-8">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
               <span className="hamol-eyebrow text-[#3aafa9]">
-                CLIENT WORK &bull; PROTOTYPES &bull; EXPERIMENTS
+                FEATURED PORTFOLIO &bull; CASE STUDIES
               </span>
               <span className="hamol-eyebrow">SELECTED WORK</span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {PROTOTYPES.map((item) => (
+            <div className="divide-y divide-white/[0.08] border-b border-white/[0.08]">
+              {projectEntries.map(({ project, assetAvailable }) => (
+                <ProjectShowcaseRow
+                  key={project.id}
+                  project={project}
+                  assetAvailable={assetAvailable}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Ongoing Technical Explorations */}
+        <section className="py-24 border-t border-white/[0.08] bg-[#0b0d10]">
+          <div className="hamol-container space-y-12">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
+              <span className="hamol-eyebrow text-[#3aafa9]">
+                TECHNICAL EXPLORATIONS &bull; INTERNAL R&amp;D
+              </span>
+              <span className="hamol-eyebrow">DEMONSTRATIONS</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {TECHNICAL_EXPLORATIONS.map((item) => (
                 <div
                   key={item.id}
-                  className="p-8 sm:p-10 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all flex flex-col justify-between"
+                  className="p-8 rounded-2xl border border-white/10 bg-[#12161a]/60 space-y-6 hover:border-white/25 transition-all flex flex-col justify-between"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
@@ -114,7 +122,7 @@ export default function ProjectsPage() {
                       <span className="status-active-dot" />
                     </div>
 
-                    <h3 className="text-2xl font-normal text-[#f1f2ef]">
+                    <h3 className="text-xl font-normal text-[#f1f2ef]">
                       {item.title}
                     </h3>
 
