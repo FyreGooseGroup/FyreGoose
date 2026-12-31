@@ -108,8 +108,61 @@ export default async function ProjectDetailPage({
                 </h1>
 
                 <p className="text-base sm:text-lg text-[#9da2a8] font-light leading-relaxed max-w-3xl">
-                  {project.shortDescription}
+                  {project.headerDescription ?? project.shortDescription}
                 </p>
+
+                {project.projectInfo && (
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-white/[0.08]">
+                    {project.projectInfo.projectCategory && (
+                      <div>
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#858b91]">
+                          Project Category
+                        </dt>
+                        <dd className="text-xs sm:text-sm text-[#f1f2ef] mt-1">
+                          {project.projectInfo.projectCategory}
+                        </dd>
+                      </div>
+                    )}
+                    {project.projectInfo.industry && (
+                      <div>
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#858b91]">
+                          Industry
+                        </dt>
+                        <dd className="text-xs sm:text-sm text-[#f1f2ef] mt-1">
+                          {project.projectInfo.industry}
+                        </dd>
+                      </div>
+                    )}
+                    {project.projectInfo.development && (
+                      <div>
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#858b91]">
+                          Development
+                        </dt>
+                        <dd className="text-xs sm:text-sm text-[#f1f2ef] mt-1">
+                          {project.projectInfo.development}
+                        </dd>
+                      </div>
+                    )}
+                    {externalUrl && (
+                      <div>
+                        <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#858b91]">
+                          Website
+                        </dt>
+                        <dd className="text-xs sm:text-sm mt-1">
+                          <a
+                            href={externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-[#3aafa9] hover:underline font-mono"
+                          >
+                            <span>{project.projectInfo.websiteLabel ?? externalUrl}</span>
+                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
 
                 <div className="flex flex-wrap gap-2 pt-2">
                   {project.technologies.map((tech) => (
@@ -140,7 +193,7 @@ export default async function ProjectDetailPage({
                       rel="noopener noreferrer"
                       className="hamol-btn-primary text-xs sm:text-sm inline-flex items-center gap-2"
                     >
-                      <span>Visit Project</span>
+                      <span>Visit Live Website</span>
                       <ExternalLink className="h-4 w-4" />
                     </a>
                   </div>
@@ -180,9 +233,17 @@ export default async function ProjectDetailPage({
                 </h2>
               </div>
               <div className="md:col-span-8 space-y-4">
-                <p className="text-sm sm:text-base text-[#9da2a8] font-light leading-relaxed">
-                  {project.fullDescription}
-                </p>
+                {(Array.isArray(project.fullDescription)
+                  ? project.fullDescription
+                  : [project.fullDescription]
+                ).map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="text-sm sm:text-base text-[#9da2a8] font-light leading-relaxed"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
                 {project.placeholders?.overview && (
                   <p className="text-xs font-mono text-[#60666d] border-l border-white/15 pl-4 py-1">
                     {project.placeholders.overview}
@@ -191,49 +252,82 @@ export default async function ProjectDetailPage({
               </div>
             </div>
 
-            {/* D. Challenge / Requirement */}
-            <div className="py-12 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12">
-              <div className="md:col-span-4 space-y-1">
-                <p className="hamol-eyebrow text-[#3aafa9]">02 // REQUIREMENT</p>
-                <h2 className="text-xl sm:text-2xl font-normal text-[#f1f2ef]">
-                  Challenge &amp; Scope
-                </h2>
-              </div>
-              <div className="md:col-span-8 space-y-4">
-                <p className="text-sm sm:text-base text-[#9da2a8] font-light leading-relaxed">
-                  {project.challenge}
-                </p>
-                {project.placeholders?.challenge && (
-                  <p className="text-xs font-mono text-[#60666d] border-l border-white/15 pl-4 py-1">
-                    {project.placeholders.challenge}
+            {/* Optional Challenge / Requirement */}
+            {project.challenge && (
+              <div className="py-12 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12">
+                <div className="md:col-span-4 space-y-1">
+                  <p className="hamol-eyebrow text-[#3aafa9]">02 // REQUIREMENT</p>
+                  <h2 className="text-xl sm:text-2xl font-normal text-[#f1f2ef]">
+                    Challenge &amp; Scope
+                  </h2>
+                </div>
+                <div className="md:col-span-8 space-y-4">
+                  <p className="text-sm sm:text-base text-[#9da2a8] font-light leading-relaxed">
+                    {project.challenge}
                   </p>
-                )}
+                  {project.placeholders?.challenge && (
+                    <p className="text-xs font-mono text-[#60666d] border-l border-white/15 pl-4 py-1">
+                      {project.placeholders.challenge}
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
 
-            {/* E. Engineering Approach */}
-            <div className="pt-12 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12">
-              <div className="md:col-span-4 space-y-1">
-                <p className="hamol-eyebrow text-[#3aafa9]">03 // ARCHITECTURE</p>
-                <h2 className="text-xl sm:text-2xl font-normal text-[#f1f2ef]">
-                  Engineering Approach
-                </h2>
-              </div>
-              <div className="md:col-span-8 space-y-4">
-                <p className="text-sm sm:text-base text-[#9da2a8] font-light leading-relaxed">
-                  {project.engineeringApproach}
-                </p>
-                {project.placeholders?.approach && (
-                  <p className="text-xs font-mono text-[#60666d] border-l border-white/15 pl-4 py-1">
-                    {project.placeholders.approach}
+            {/* Optional Engineering Approach */}
+            {project.engineeringApproach && (
+              <div className="pt-12 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12">
+                <div className="md:col-span-4 space-y-1">
+                  <p className="hamol-eyebrow text-[#3aafa9]">03 // ARCHITECTURE</p>
+                  <h2 className="text-xl sm:text-2xl font-normal text-[#f1f2ef]">
+                    Engineering Approach
+                  </h2>
+                </div>
+                <div className="md:col-span-8 space-y-4">
+                  <p className="text-sm sm:text-base text-[#9da2a8] font-light leading-relaxed">
+                    {project.engineeringApproach}
                   </p>
-                )}
+                  {project.placeholders?.approach && (
+                    <p className="text-xs font-mono text-[#60666d] border-l border-white/15 pl-4 py-1">
+                      {project.placeholders.approach}
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
+
+            {/* Optional Project Role & Contribution */}
+            {project.roleAndContribution && (
+              <div className="pt-12 grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-12">
+                <div className="md:col-span-4 space-y-1">
+                  <p className="hamol-eyebrow text-[#3aafa9]">
+                    02 // FULL-STACK DELIVERY
+                  </p>
+                  <h2 className="text-xl sm:text-2xl font-normal text-[#f1f2ef]">
+                    Project Role &amp; Contribution
+                  </h2>
+                </div>
+                <div className="md:col-span-8 space-y-4">
+                  <p className="text-sm sm:text-base text-[#f1f2ef] font-light leading-relaxed">
+                    {project.roleAndContribution.summary}
+                  </p>
+                  <ul className="space-y-2.5 text-sm sm:text-base text-[#9da2a8] font-light">
+                    {project.roleAndContribution.items.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <span className="text-[#3aafa9] mt-1 font-mono text-xs">
+                          &mdash;
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
-        {/* F, G, H, I. Key Features, Tech Stack & Project Status */}
+        {/* F, G, H, I. Key Features, Tech Stack & Project Information */}
         <section className="py-20 sm:py-24 border-b border-white/[0.08] bg-[#0c0e10]">
           <div className="hamol-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* F. Key Features */}
@@ -243,22 +337,48 @@ export default async function ProjectDetailPage({
                   04 // CAPABILITIES
                 </p>
                 <h2 className="text-2xl sm:text-3xl font-normal text-[#f1f2ef]">
-                  Key Features
+                  {project.roleAndContribution
+                    ? "Key Features & Functionality"
+                    : "Key Features"}
                 </h2>
               </div>
 
               <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                {project.features.map((feature, idx) => (
-                  <li
-                    key={feature}
-                    className="py-4 flex items-start gap-4 text-sm sm:text-base text-[#9da2a8] font-light"
-                  >
-                    <span className="font-mono text-xs text-[#3aafa9] pt-1">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
+                {project.features.map((feature, idx) => {
+                  const ordinal = String(idx + 1).padStart(2, "0");
+                  if (typeof feature === "string") {
+                    return (
+                      <li
+                        key={feature}
+                        className="py-4 flex items-start gap-4 text-sm sm:text-base text-[#9da2a8] font-light"
+                      >
+                        <span className="font-mono text-xs text-[#3aafa9] pt-1">
+                          {ordinal}
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    );
+                  }
+
+                  return (
+                    <li
+                      key={feature.title}
+                      className="py-5 flex items-start gap-4"
+                    >
+                      <span className="font-mono text-xs text-[#3aafa9] pt-1 shrink-0">
+                        {ordinal}.
+                      </span>
+                      <div className="space-y-1">
+                        <h3 className="text-base sm:text-lg font-normal text-[#f1f2ef]">
+                          {feature.title}
+                        </h3>
+                        <p className="text-sm text-[#9da2a8] font-light leading-relaxed">
+                          {feature.description}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
 
               {project.placeholders?.features && (
@@ -273,7 +393,9 @@ export default async function ProjectDetailPage({
               {/* G. Technology Stack */}
               <div className="space-y-3">
                 <p className="hamol-eyebrow text-[#3aafa9]">
-                  TECHNOLOGY STACK
+                  {project.roleAndContribution
+                    ? "TECHNOLOGIES & ARCHITECTURE"
+                    : "TECHNOLOGY STACK"}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
@@ -287,46 +409,119 @@ export default async function ProjectDetailPage({
                 </div>
               </div>
 
-              {/* H. Project Status */}
-              <div className="space-y-3 pt-6 border-t border-white/[0.08]">
-                <p className="hamol-eyebrow text-[#3aafa9]">PROJECT STATUS</p>
-                <p className="text-sm font-mono text-[#f1f2ef]">
-                  {project.status}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.statusLabels.map((label) => (
-                    <span
-                      key={label}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded border border-white/10 bg-white/[0.03] text-[#9da2a8]"
-                    >
-                      <span className="status-active-dot" aria-hidden="true" />
-                      <span>{label}</span>
-                    </span>
-                  ))}
+              {/* H. Project Information / Status */}
+              {project.projectInfo ? (
+                <div className="space-y-4 pt-6 border-t border-white/[0.08]">
+                  <p className="hamol-eyebrow text-[#3aafa9]">
+                    PROJECT INFORMATION
+                  </p>
+                  <dl className="space-y-3 text-sm">
+                    {project.projectInfo.projectType && (
+                      <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5">
+                        <dt className="font-mono text-xs text-[#858b91]">
+                          Project Type
+                        </dt>
+                        <dd className="text-[#f1f2ef] text-right font-light">
+                          {project.projectInfo.projectType}
+                        </dd>
+                      </div>
+                    )}
+                    {project.projectInfo.industry && (
+                      <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5">
+                        <dt className="font-mono text-xs text-[#858b91]">
+                          Industry
+                        </dt>
+                        <dd className="text-[#f1f2ef] text-right font-light">
+                          {project.projectInfo.industry}
+                        </dd>
+                      </div>
+                    )}
+                    {project.projectInfo.development && (
+                      <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5">
+                        <dt className="font-mono text-xs text-[#858b91]">
+                          Development
+                        </dt>
+                        <dd className="text-[#f1f2ef] text-right font-light">
+                          {project.projectInfo.development}
+                        </dd>
+                      </div>
+                    )}
+                    {project.projectInfo.projectRole && (
+                      <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-2.5">
+                        <dt className="font-mono text-xs text-[#858b91]">
+                          Project Role
+                        </dt>
+                        <dd className="text-[#f1f2ef] text-right font-light">
+                          {project.projectInfo.projectRole}
+                        </dd>
+                      </div>
+                    )}
+                    {externalUrl && (
+                      <div className="flex justify-between gap-4 pb-1">
+                        <dt className="font-mono text-xs text-[#858b91]">
+                          Website
+                        </dt>
+                        <dd className="text-right">
+                          <a
+                            href={externalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-[#3aafa9] hover:underline font-mono text-xs break-all"
+                          >
+                            {externalUrl}
+                          </a>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
                 </div>
-              </div>
+              ) : (
+                <>
+                  <div className="space-y-3 pt-6 border-t border-white/[0.08]">
+                    <p className="hamol-eyebrow text-[#3aafa9]">
+                      PROJECT STATUS
+                    </p>
+                    <p className="text-sm font-mono text-[#f1f2ef]">
+                      {project.status}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.statusLabels.map((label) => (
+                        <span
+                          key={label}
+                          className="inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded border border-white/10 bg-white/[0.03] text-[#9da2a8]"
+                        >
+                          <span
+                            className="status-active-dot"
+                            aria-hidden="true"
+                          />
+                          <span>{label}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
-              {/* Discipline */}
-              <div className="space-y-2 pt-6 border-t border-white/[0.08]">
-                <p className="hamol-eyebrow text-[#858b91]">
-                  ENGINEERING DOMAIN
-                </p>
-                <p className="text-sm text-[#f1f2ef] font-light">
-                  {project.domain}
-                </p>
-              </div>
+                  <div className="space-y-2 pt-6 border-t border-white/[0.08]">
+                    <p className="hamol-eyebrow text-[#858b91]">
+                      ENGINEERING DOMAIN
+                    </p>
+                    <p className="text-sm text-[#f1f2ef] font-light">
+                      {project.domain}
+                    </p>
+                  </div>
+                </>
+              )}
 
               {/* I. External Project Link (rendered only when valid URL exists) */}
               {externalUrl && (
                 <div className="space-y-3 pt-6 border-t border-white/[0.08]">
-                  <p className="hamol-eyebrow text-[#3aafa9]">EXTERNAL LINK</p>
+                  <p className="hamol-eyebrow text-[#3aafa9]">LIVE PLATFORM</p>
                   <a
                     href={externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hamol-btn-ghost text-xs inline-flex items-center gap-2"
+                    className="hamol-btn-primary text-xs inline-flex items-center gap-2"
                   >
-                    <span>Open Live Project</span>
+                    <span>Visit Live Website</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>

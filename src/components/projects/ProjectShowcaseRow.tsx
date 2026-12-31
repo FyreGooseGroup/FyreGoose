@@ -42,7 +42,7 @@ export default function ProjectShowcaseRow({
         </p>
 
         <div className="flex flex-wrap gap-2 pt-1">
-          {project.technologies.map((tech) => (
+          {(project.cardTechnologies ?? project.technologies).map((tech) => (
             <span
               key={tech}
               className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-white/[0.04] text-[#9da2a8] border border-white/[0.08]"

@@ -10,6 +10,8 @@
 
 export type ProjectStatusLabel =
   | "Client Project"
+  | "Client Website"
+  | "Full-Stack Web Development"
   | "Internal Prototype"
   | "In Development"
   | "Completed"
@@ -22,6 +24,25 @@ export interface ProjectImageAsset {
   height?: number;
 }
 
+export interface ProjectFeatureItem {
+  title: string;
+  description: string;
+}
+
+export interface ProjectRoleContribution {
+  summary: string;
+  items: string[];
+}
+
+export interface ProjectMetadataInfo {
+  projectCategory?: string;
+  projectType?: string;
+  industry?: string;
+  development?: string;
+  projectRole?: string;
+  websiteLabel?: string;
+}
+
 export interface ProjectEntry {
   id: string;
   slug: string;
@@ -31,13 +52,19 @@ export interface ProjectEntry {
   accent: string;
   title: string;
   shortDescription: string;
-  fullDescription: string;
-  challenge: string;
-  engineeringApproach: string;
-  features: string[];
+  /** Optional expanded intro shown in the detail page header (falls back to shortDescription) */
+  headerDescription?: string;
+  fullDescription: string | string[];
+  challenge?: string;
+  engineeringApproach?: string;
+  roleAndContribution?: ProjectRoleContribution;
+  features: Array<string | ProjectFeatureItem>;
+  /** Optional concise tech subset shown on homepage & portfolio list cards */
+  cardTechnologies?: string[];
   technologies: string[];
   status: string;
   statusLabels: ProjectStatusLabel[];
+  projectInfo?: ProjectMetadataInfo;
   homepageImage: ProjectImageAsset;
   heroImage: ProjectImageAsset;
   externalUrl?: string;
@@ -102,53 +129,116 @@ export const PROJECTS: ProjectEntry[] = [
     },
   },
   {
-    id: "offline-first-sync-engine",
-    slug: "offline-first-sync-engine",
+    id: "oasis-international-japan-language-school",
+    slug: "oasis-international-japan-language-school",
     number: "02",
-    category: "ARCHITECTURE PROTOTYPE",
-    domain: "Mobile Application Development",
-    accent: "#f59e0b",
-    title: "Offline-First State Synchronization Engine",
+    category: "CLIENT PROJECT · WEBSITE DESIGN & DEVELOPMENT",
+    domain: "Education / Japanese Language Training",
+    accent: "#3aafa9",
+    title: "OASIS International Japan Language School",
     shortDescription:
-      "An internal mobile architecture prototype exploring resilient local-first data persistence, conflict resolution, and background queue synchronization for responsive mobile interfaces.",
-    fullDescription:
-      "An internal mobile architecture prototype exploring resilient local-first data persistence, conflict resolution, and background queue synchronization for responsive mobile interfaces.",
-    challenge:
-      "Mobile applications operating under intermittent or unreliable connectivity risk blocked UI interactions, dropped mutations, and state divergence unless local data writes, conflict handling, and deferred synchronization are designed as first-class architectural primitives.",
-    engineeringApproach:
-      "Implemented as an internal Flutter and Dart architecture prototype built on top of local SQLite storage and structured state synchronization pipelines, evaluating deterministic mutation queuing and conflict resolution strategies for responsive mobile interfaces.",
-    features: [
-      "Local-first data persistence backed by SQLite",
-      "Deterministic conflict resolution exploration for concurrent state updates",
-      "Background queue synchronization architecture for deferred network commits",
-      "Non-blocking UI state flow designed for responsive mobile interfaces",
+      "Designed and developed a modern, responsive digital platform for a Japanese language school in Sri Lanka. The platform brings together course information, student enquiries, educational resources, administrative functionality and AI-powered assistance in one integrated experience.",
+    headerDescription:
+      "A modern digital platform developed for a Japanese language education institution in Sri Lanka. Designed to establish a professional online presence while bringing together student-facing information, educational functionality, administrative tools and AI-powered assistance.",
+    fullDescription: [
+      "Designed and developed a modern, responsive website for OASIS International Japan Language School, an educational institution in Sri Lanka offering Japanese language education and preparation for opportunities in Japan.",
+      "The project focused on creating a professional digital presence that helps prospective students explore courses, understand admission pathways, make enquiries, and access important school information.",
+      "Beyond the public-facing website, the project also includes administrative functionality, learning management features and AI-powered assistance, bringing multiple aspects of the school's digital operations into one platform.",
     ],
-    technologies: ["Flutter", "Dart", "SQLite", "State Sync"],
-    status: "Prototype // In Development",
-    statusLabels: ["Internal Prototype", "In Development"],
+    roleAndContribution: {
+      summary: "End-to-end website development, including:",
+      items: [
+        "Frontend architecture and implementation.",
+        "Backend integration.",
+        "Database architecture and integration.",
+        "Administrative functionality.",
+        "AI assistant integration.",
+        "Deployment and infrastructure configuration.",
+      ],
+    },
+    features: [
+      {
+        title: "Responsive Website",
+        description:
+          "A responsive interface optimised for desktop, tablet and mobile devices, providing a consistent experience across screen sizes.",
+      },
+      {
+        title: "Course Information",
+        description:
+          "Dedicated sections presenting Japanese language programmes, course information and learning pathways to help prospective students understand available opportunities.",
+      },
+      {
+        title: "Student Enquiries",
+        description:
+          "Online contact and enquiry functionality allowing prospective students to communicate with the school.",
+      },
+      {
+        title: "AI-Powered Assistant",
+        description:
+          "Integrated Kane AI, powered by Google Gemini AI, to assist website visitors with school-related information and Japanese language learning questions.",
+      },
+      {
+        title: "Administration Dashboard",
+        description:
+          "Administrative management interfaces for website content, users, courses and operational information.",
+      },
+      {
+        title: "Learning Management Features",
+        description:
+          "Student-focused educational functionality and learning resources designed to support the school's learning activities.",
+      },
+      {
+        title: "Multilingual Content",
+        description:
+          "Support for English, Sinhala and Japanese content to make information accessible to a wider audience.",
+      },
+      {
+        title: "Security & Infrastructure",
+        description:
+          "Cloudflare-powered hosting and infrastructure, database services, protected resources and application security controls.",
+      },
+    ],
+    cardTechnologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Cloudflare",
+      "Gemini AI",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Cloudflare Workers",
+      "Cloudflare D1",
+      "Cloudflare R2",
+      "Drizzle ORM",
+      "Google Gemini AI",
+    ],
+    status: "Client Project",
+    statusLabels: ["Client Project", "Full-Stack Web Development"],
+    projectInfo: {
+      projectCategory: "Client Project",
+      projectType: "Client Website",
+      industry: "Education / Japanese Language Training",
+      development: "Full-Stack Web Development",
+      projectRole: "End-to-End Development",
+      websiteLabel: "oasisjapanschool.com",
+    },
     homepageImage: {
-      src: "/projects/offline-first-sync-engine.png",
-      alt: "Architecture preview of the Offline-First State Synchronization Engine prototype by FyreGoose",
+      src: "/projects/oasis-international-japan-language-school.png",
+      alt: "Interface preview of the OASIS International Japan Language School digital platform designed and developed by FyreGoose",
       width: 1600,
       height: 1000,
     },
     heroImage: {
-      src: "/projects/offline-first-sync-engine.png",
-      alt: "Detailed technical preview of the Offline-First State Synchronization Engine prototype",
+      src: "/projects/oasis-international-japan-language-school.png",
+      alt: "Detailed showcase view of the OASIS International Japan Language School digital platform",
       width: 1600,
       height: 1000,
     },
+    externalUrl: "https://oasisjapanschool.com",
     featuredOnHome: true,
-    placeholders: {
-      overview:
-        "[Placeholder: Add expanded architectural goals and target mobile application scenarios for this prototype.]",
-      challenge:
-        "[Placeholder: Add concrete concurrency or edge-case scenarios explored during prototype engineering.]",
-      approach:
-        "[Placeholder: Add details on SQLite schema versioning, queue retry mechanics, or conflict resolution rules.]",
-      features:
-        "[Placeholder: Add validated prototype capabilities as development progresses.]",
-    },
   },
 ];
 
